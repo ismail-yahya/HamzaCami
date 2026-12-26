@@ -1,11 +1,17 @@
 services:
   app:
+    image: hamzacami-app:latest
     build:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    ports:
+      - '127.0.0.1:${APP_PORT:-3000}:3000'
     env_file:
-      - .env
+      - path: .env.local
+        required: false
+      - path: .env
+        required: false
     environment:
       - NODE_ENV=production
       - TZ=Europe/Istanbul
@@ -15,7 +21,11 @@ services:
     volumes:
       - ./data:/app/data
     healthcheck:
-      test: ["CMD-SHELL", "node -e \"fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      test:
+        [
+          'CMD-SHELL',
+          'node -e "fetch(''http://localhost:3000/api/health'').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"',
+        ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -25,10 +35,11 @@ services:
 
   caddy:
     image: caddy:2.11-alpine
+    profiles: ['production']
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     volumes:
       - ./conf:/etc/caddy
       - caddy_data:/data

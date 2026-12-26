@@ -1,10 +1,8 @@
 #!/bin/sh
 set -e
 
-mkdir -p /app/data/uploads /app/data/cache
+mkdir -p "${UPLOADS_DIR:-/app/data/uploads}" "${CACHE_DIR:-/app/data/cache}"
 
-if [ -f /app/scripts/migrate.js ]; then
-  node /app/scripts/migrate.js
-fi
+node /app/scripts/migrate.mjs
 
 exec node server.js

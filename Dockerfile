@@ -1,6 +1,8 @@
 # Multi-stage production Dockerfile for Hamza Mosque Portal
 FROM node:26-bookworm-slim AS deps
 WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+  && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json* ./
 RUN npm ci
 
@@ -20,18 +22,27 @@ ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends tzdata sqlite3 \
+  && ln -snf /usr/share/zoneinfo/Europe/Istanbul /etc/localtime \
+  && echo "Europe/Istanbul" > /etc/timezone \
   && rm -rf /var/lib/apt/lists/* \
   && addgroup --system --gid 1001 nodejs \
   && adduser --system --uid 1001 nextjs
 
-COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/drizzle ./drizzle
+COPY --chown=nextjs:nodejs scripts/migrate.mjs ./scripts/migrate.mjs
 COPY --chown=nextjs:nodejs scripts/docker-entrypoint.sh ./scripts/docker-entrypoint.sh
-RUN chmod +x ./scripts/docker-entrypoint.sh && mkdir -p /app/data/uploads /app/data/cache && chown -R nextjs:nodejs /app/data
+RUN sed -i 's/\r$//' ./scripts/docker-entrypoint.sh \
+  && chmod +x ./scripts/docker-entrypoint.sh \
+  && mkdir -p /app/data/uploads /app/data/cache \
+  && chown -R nextjs:nodejs /app/data
 
 USER nextjs
 EXPOSE 3000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+  CMD node -e "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 ENTRYPOINT ["./scripts/docker-entrypoint.sh"]
