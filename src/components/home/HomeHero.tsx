@@ -86,7 +86,7 @@ export function HomeHero({
                 />
               </Link>
               <Link
-                href="/contact"
+                href="/contact#visit-map"
                 className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-navy-950 bg-white/70 px-4 py-3 text-xs font-bold whitespace-nowrap text-navy-950 transition-all duration-300 hover:bg-navy-950 hover:text-white sm:flex-none sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <MapPin className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
