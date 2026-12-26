@@ -26,6 +26,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = getAdminTranslator(locale);
   return {
     title: t('meta.title'),
+    icons: {
+      icon: '/images/logo.webp',
+      shortcut: '/images/logo.webp',
+      apple: '/images/logo.webp',
+    },
   };
 }
 
