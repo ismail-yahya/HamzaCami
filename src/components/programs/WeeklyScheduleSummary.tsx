@@ -189,14 +189,14 @@ export function WeeklyScheduleSummary({
                         className="text-gold-600 h-3.5 w-3.5 shrink-0"
                         aria-hidden="true"
                       />
-                      {timingLabel && <span>{timingLabel}</span>}
-                      {timingLabel && approx && (
-                        <span className="text-navy-950/35">·</span>
-                      )}
-                      {approx && (
-                        <span dir="ltr" className="tabular-nums">
-                          {approx}
-                        </span>
+                      {timingLabel ? (
+                        <span>{timingLabel}</span>
+                      ) : (
+                        approx && (
+                          <span dir="ltr" className="tabular-nums">
+                            {approx}
+                          </span>
+                        )
                       )}
                     </span>
                   </div>
@@ -282,14 +282,14 @@ export function WeeklyScheduleSummary({
                         className="text-gold-600 h-3.5 w-3.5 shrink-0"
                         aria-hidden="true"
                       />
-                      {timingLabel && <span>{timingLabel}</span>}
-                      {timingLabel && approx && (
-                        <span className="text-navy-950/35">·</span>
-                      )}
-                      {approx && (
-                        <span dir="ltr" className="tabular-nums">
-                          {approx}
-                        </span>
+                      {timingLabel ? (
+                        <span>{timingLabel}</span>
+                      ) : (
+                        approx && (
+                          <span dir="ltr" className="tabular-nums">
+                            {approx}
+                          </span>
+                        )
                       )}
                     </span>
 
@@ -300,35 +300,35 @@ export function WeeklyScheduleSummary({
                     )}
                   </div>
 
-                  {/* Title & Teacher */}
-                  <div className="space-y-1.5">
+                  {/* Title & Teacher + Watch Button Row */}
+                  <div className="space-y-2">
                     <h3 className="text-navy-950 text-lg leading-snug font-extrabold">
                       {resolveLocaleText(item.title, locale)}
                     </h3>
-                    <p className="text-navy-950/75 flex items-center gap-2 text-sm font-medium">
-                      <span className="bg-surface text-gold-600 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
-                        <User className="h-3.5 w-3.5" aria-hidden="true" />
-                      </span>
-                      <span className="truncate">
-                        {resolveLocaleText(item.teacherName, locale)}
-                      </span>
-                    </p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-navy-950/75 flex min-w-0 items-center gap-2 text-sm font-medium">
+                        <span className="bg-surface text-gold-600 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
+                          <User className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                        <span className="truncate">
+                          {resolveLocaleText(item.teacherName, locale)}
+                        </span>
+                      </p>
+
+                      {item.playlistUrl && (
+                        <a
+                          href={item.playlistUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="border-gold-500/40 bg-gold-100/50 text-navy-950 hover:border-navy-950 hover:bg-navy-950 hover:text-gold-400 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition"
+                        >
+                          <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{watchLabel}</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-
-                {item.playlistUrl && (
-                  <div className="relative z-10 pt-1">
-                    <a
-                      href={item.playlistUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="border-gold-500/40 bg-gold-100/50 text-navy-950 hover:border-navy-950 hover:bg-navy-950 hover:text-gold-400 inline-flex min-h-10 w-fit items-center gap-2 rounded-full border px-4 text-xs font-bold transition"
-                    >
-                      <PlayCircle className="h-4 w-4" aria-hidden="true" />
-                      <span>{watchLabel}</span>
-                    </a>
-                  </div>
-                )}
               </article>
             );
           })}

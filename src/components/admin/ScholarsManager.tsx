@@ -1,10 +1,17 @@
 'use client';
 
+import { AlertCircle, CheckCircle2, Pencil, Trash2, X } from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
 import { ImageUploader } from '@/components/admin/ImageUploader';
 import { LocalizedFieldGroup } from '@/components/admin/LocalizedFieldGroup';
 import type { GuestScholar } from '@/db/repositories/scholars-repo';
-import type { LocalizedString } from '@/services/domain/locale-fallback';
+import { cn } from '@/lib/utils';
+import {
+  resolveLocaleText,
+  type LocalizedString,
+  type SupportedLocale,
+} from '@/services/domain/locale-fallback';
 
 function resolveImageSrc(image: string): string {
   return image.startsWith('/') || image.startsWith('http')
@@ -13,7 +20,7 @@ function resolveImageSrc(image: string): string {
 }
 
 /**
- * Mobile-friendly Admin CRUD manager for visiting guest scholars
+ * Localized, mobile-friendly Admin CRUD manager for visiting guest scholars
  * (guest name and guest photo only).
  */
 export function ScholarsManager({
@@ -21,11 +28,16 @@ export function ScholarsManager({
 }: {
   initialScholars: GuestScholar[];
 }) {
+  const locale = useLocale() as SupportedLocale;
+  const t = useTranslations('admin.scholars');
+  const tCommon = useTranslations('admin.common');
+
   const [scholars, setScholars] = useState<GuestScholar[]>(initialScholars);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [name, setName] = useState<LocalizedString>({ ar: '', tr: '', en: '' });
   const [image, setImage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [success, setSuccess] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   function resetForm() {
@@ -43,18 +55,16 @@ export function ScholarsManager({
       en: scholar.name.en ?? '',
     });
     setImage(scholar.image);
+    setSuccess(null);
     setError(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setSuccess(null);
     setSaving(true);
-
-    const payload = {
-      name,
-      image,
-    };
 
     try {
       const response = await fetch(
@@ -62,7 +72,7 @@ export function ScholarsManager({
         {
           method: editingId ? 'PATCH' : 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
+          body: JSON.stringify({ name, image }),
         },
       );
 
@@ -72,32 +82,40 @@ export function ScholarsManager({
       };
 
       if (!response.ok || !data.scholar) {
-        setError(data.error?.message ?? 'Failed to save guest scholar');
+        setError(data.error?.message ?? t('saveError'));
         return;
       }
 
       const saved = data.scholar;
+      const message = editingId
+        ? t('saveSuccessUpdate')
+        : t('saveSuccessCreate');
       setScholars((prev) =>
         editingId
           ? prev.map((item) => (item.id === editingId ? saved : item))
           : [...prev, saved],
       );
       resetForm();
+      setSuccess(message);
     } catch {
-      setError('Unable to save guest scholar');
+      setError(t('saveError'));
     } finally {
       setSaving(false);
     }
   }
 
   async function handleDelete(id: string) {
+    if (!window.confirm(t('deleteConfirm'))) {
+      return;
+    }
     setError(null);
+    setSuccess(null);
     try {
       const response = await fetch(`/api/admin/scholars/${id}`, {
         method: 'DELETE',
       });
       if (!response.ok) {
-        setError('Failed to delete guest scholar');
+        setError(t('deleteError'));
         return;
       }
       setScholars((prev) => prev.filter((item) => item.id !== id));
@@ -105,7 +123,7 @@ export function ScholarsManager({
         resetForm();
       }
     } catch {
-      setError('Unable to delete guest scholar');
+      setError(t('deleteError'));
     }
   }
 
@@ -113,68 +131,96 @@ export function ScholarsManager({
     <div className="space-y-8">
       <form
         onSubmit={handleSubmit}
-        className="border-border-subtle space-y-4 rounded-xl border bg-white p-5 shadow-xs"
+        className="border-border-subtle space-y-5 rounded-2xl border bg-white p-5 shadow-xs sm:p-6"
       >
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="text-navy-950 text-lg font-semibold">
-            {editingId ? 'Edit Guest Scholar' : 'Add Guest Scholar'}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-subtle pb-3">
+          <h2 className="text-navy-950 text-lg font-bold">
+            {editingId ? t('editTitle') : t('addTitle')}
           </h2>
           {editingId && (
             <button
               type="button"
               onClick={resetForm}
-              className="border-border-subtle text-navy-900 hover:bg-surface rounded border px-3 py-1 text-xs font-medium"
+              className="border-border-subtle text-navy-900 hover:bg-surface inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold"
             >
-              Cancel Edit
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{tCommon('cancelEdit')}</span>
             </button>
           )}
         </div>
 
         <LocalizedFieldGroup
-          label="Guest Name"
+          label={t('nameLabel')}
           value={name}
           onChange={setName}
           maxLength={120}
+          required
         />
 
-        <ImageUploader label="Guest Photo" value={image} onChange={setImage} />
+        <ImageUploader
+          label={t('photoLabel')}
+          value={image}
+          onChange={setImage}
+        />
+
+        {success && (
+          <p className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{success}</span>
+          </p>
+        )}
 
         {error && (
           <p
             role="alert"
-            className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700"
+            className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700"
           >
-            {error}
+            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{error}</span>
           </p>
         )}
 
         <button
           type="submit"
           disabled={saving}
-          className="bg-navy-900 hover:bg-navy-800 rounded-md px-5 py-2 text-sm font-semibold text-white transition disabled:opacity-50"
+          className="bg-navy-950 hover:bg-navy-800 inline-flex min-h-11 items-center justify-center rounded-xl px-6 text-sm font-bold text-white shadow-xs transition disabled:opacity-50"
         >
-          {saving ? 'Saving...' : editingId ? 'Update Scholar' : 'Add Scholar'}
+          {saving
+            ? tCommon('saving')
+            : editingId
+              ? t('updateButton')
+              : t('createButton')}
         </button>
       </form>
 
-      <div className="space-y-3">
-        <h2 className="text-navy-950 text-lg font-semibold">
-          Saved Scholars ({scholars.length})
+      <div className="space-y-4">
+        <h2 className="text-navy-950 text-lg font-bold">
+          {t('savedCount', { count: scholars.length })}
         </h2>
 
         {scholars.length === 0 ? (
-          <p className="border-border-subtle text-navy-800/75 rounded-xl border bg-white p-6 text-sm">
-            No guest scholars added yet.
+          <p className="border-border-subtle text-navy-800/70 rounded-2xl border bg-white p-8 text-center text-sm">
+            {t('empty')}
           </p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {scholars.map((scholar) => {
               const displayName =
-                scholar.name.ar || scholar.name.tr || scholar.name.en || '—';
+                resolveLocaleText(scholar.name, locale) || '—';
+              const secondaryNames = (['ar', 'tr', 'en'] as const)
+                .filter((code) => code !== locale && scholar.name[code]?.trim())
+                .map((code) => scholar.name[code]?.trim())
+                .filter(Boolean);
+
               return (
                 <article
                   key={scholar.id}
-                  className="border-border-subtle flex items-center justify-between gap-3 rounded-xl border bg-white p-4"
+                  className={cn(
+                    'flex items-center justify-between gap-3 rounded-2xl border bg-white p-4 shadow-xs transition',
+                    editingId === scholar.id
+                      ? 'border-gold-500 ring-gold-500/30 ring-2'
+                      : 'border-border-subtle',
+                  )}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     {scholar.image ? (
@@ -188,15 +234,13 @@ export function ScholarsManager({
                         {displayName.slice(0, 2)}
                       </div>
                     )}
-                    <div className="min-w-0">
-                      <p className="text-navy-950 truncate text-sm font-semibold">
+                    <div className="min-w-0 text-start">
+                      <p className="text-navy-950 truncate text-sm font-bold">
                         {displayName}
                       </p>
-                      {(scholar.name.tr || scholar.name.en) && (
+                      {secondaryNames.length > 0 && (
                         <p className="text-navy-800/65 truncate text-xs">
-                          {[scholar.name.tr, scholar.name.en]
-                            .filter(Boolean)
-                            .join(' • ')}
+                          {secondaryNames.join(' • ')}
                         </p>
                       )}
                     </div>
@@ -206,16 +250,18 @@ export function ScholarsManager({
                     <button
                       type="button"
                       onClick={() => startEdit(scholar)}
-                      className="border-border-subtle text-navy-900 hover:bg-surface rounded border px-2.5 py-1 text-xs font-medium"
+                      aria-label={tCommon('edit')}
+                      className="border-border-subtle text-navy-900 hover:bg-surface inline-flex h-8 w-8 items-center justify-center rounded-lg border transition"
                     >
-                      Edit
+                      <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(scholar.id)}
-                      className="rounded border border-red-200 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-50"
+                      aria-label={tCommon('delete')}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-700 transition hover:bg-red-50"
                     >
-                      Delete
+                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>
                 </article>

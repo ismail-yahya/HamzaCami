@@ -28,6 +28,7 @@ export function SiteHeader() {
     { href: '/programs', label: t('programs') },
     { href: '/services', label: t('services') },
     { href: '/about', label: t('about') },
+    { href: '/links', label: t('links') },
   ] as const;
 
   const isRouteActive = (href: string) =>

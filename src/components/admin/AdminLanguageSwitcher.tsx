@@ -29,6 +29,12 @@ interface AdminLanguageSwitcherProps {
   className?: string;
 }
 
+function applyAdminLocale(code: SupportedLocale) {
+  document.cookie = `${ADMIN_LOCALE_COOKIE_NAME}=${code}; path=/; max-age=31536000; SameSite=Lax`;
+  document.documentElement.lang = code;
+  document.documentElement.dir = getAdminLocaleDir(code);
+}
+
 /**
  * Cookie-backed AR / TR / EN language switcher for the `/admin` console.
  */
@@ -47,9 +53,7 @@ export function AdminLanguageSwitcher({
     LOCALE_OPTIONS[0];
 
   function handleSelect(code: SupportedLocale) {
-    document.cookie = `${ADMIN_LOCALE_COOKIE_NAME}=${code}; path=/; max-age=31536000; SameSite=Lax`;
-    document.documentElement.lang = code;
-    document.documentElement.dir = getAdminLocaleDir(code);
+    applyAdminLocale(code);
     router.refresh();
     onSelect?.();
   }

@@ -126,7 +126,10 @@ export function GuestScholarsCard({
             aria-hidden="true"
             className="from-surface pointer-events-none absolute inset-y-0 end-0 z-20 hidden w-12 bg-gradient-to-l to-transparent sm:block"
           />
-          <div className="animate-scholars-marquee flex w-max gap-4 px-2 pt-12 pb-3">
+          <div
+            className="animate-scholars-marquee flex w-max gap-4 px-2 pt-12 pb-3"
+            style={{ animationDuration: `${Math.max(24, scholars.length * 4)}s` }}
+          >
             {cardGrid}
           </div>
         </div>

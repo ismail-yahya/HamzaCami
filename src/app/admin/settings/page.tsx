@@ -29,7 +29,7 @@ export default async function AdminSettingsPage() {
     email: '',
     socialLinks: {},
     impactStats: {},
-    updatedAt: Date.now(),
+    updatedAt: 0,
   };
 
   try {

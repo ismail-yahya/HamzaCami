@@ -148,14 +148,14 @@ export function SeriesCard({
                     className="text-gold-400 h-3 w-3 shrink-0"
                     aria-hidden="true"
                   />
-                  {timing.label && <span>{timing.label}</span>}
-                  {timing.label && timing.approx && (
-                    <span className="text-white/40">·</span>
-                  )}
-                  {timing.approx && (
-                    <span dir="ltr" className="tabular-nums">
-                      {timing.approx}
-                    </span>
+                  {timing.label ? (
+                    <span>{timing.label}</span>
+                  ) : (
+                    timing.approx && (
+                      <span dir="ltr" className="tabular-nums">
+                        {timing.approx}
+                      </span>
+                    )
                   )}
                 </span>
               )}
@@ -194,14 +194,14 @@ export function SeriesCard({
                     className="text-gold-400 h-3 w-3 shrink-0"
                     aria-hidden="true"
                   />
-                  {timing.label && <span>{timing.label}</span>}
-                  {timing.label && timing.approx && (
-                    <span className="text-white/40">·</span>
-                  )}
-                  {timing.approx && (
-                    <span dir="ltr" className="tabular-nums">
-                      {timing.approx}
-                    </span>
+                  {timing.label ? (
+                    <span>{timing.label}</span>
+                  ) : (
+                    timing.approx && (
+                      <span dir="ltr" className="tabular-nums">
+                        {timing.approx}
+                      </span>
+                    )
                   )}
                 </span>
               )}

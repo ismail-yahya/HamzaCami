@@ -32,20 +32,20 @@ const STATUS_STYLES: Record<string, string> = {
   Archived: 'bg-slate-100 text-slate-700 border-slate-200',
 };
 
-const CATEGORY_KEYS: Record<string, string> = {
+const CATEGORY_KEYS = {
   QuranCircles: 'submissions.categoryQuranCircles',
   Ijazah: 'submissions.categoryIjazah',
   LifeEvents: 'submissions.categoryLifeEvents',
   Volunteering: 'submissions.categoryVolunteering',
   GeneralInquiry: 'submissions.categoryGeneralInquiry',
-};
+} as const;
 
-const STATUS_KEYS: Record<string, string> = {
+const STATUS_KEYS = {
   New: 'submissions.statusNew',
   Contacted: 'submissions.statusContacted',
   Resolved: 'submissions.statusResolved',
   Archived: 'submissions.statusArchived',
-};
+} as const;
 
 /**
  * Localized Admin Dashboard Overview with live SQLite metrics, quick actions,
@@ -298,8 +298,12 @@ export default async function AdminOverviewPage() {
               </p>
             ) : (
               allSubmissions.slice(0, 4).map((item) => {
-                const statusKey = STATUS_KEYS[item.status];
-                const categoryKey = CATEGORY_KEYS[item.requestCategory];
+                const statusKey =
+                  STATUS_KEYS[item.status as keyof typeof STATUS_KEYS];
+                const categoryKey =
+                  CATEGORY_KEYS[
+                    item.requestCategory as keyof typeof CATEGORY_KEYS
+                  ];
                 return (
                   <div
                     key={item.id}
