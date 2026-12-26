@@ -36,26 +36,31 @@ export async function generateMetadata({
 }
 
 function safeLoadProgramsData() {
+  let settings = {
+    maghribIqamaOffset: 10,
+    ishaIqamaOffset: 10,
+    whatsappUrl: '',
+    socialLinks: {} as Record<string, string>,
+  };
   try {
-    return {
-      settings: getSettings(),
-      series: seriesRepo.findPublicVisible(),
-      upcomingEvents: eventsRepo.findUpcomingPublished(),
-      archivedEvents: eventsRepo.findArchivedPublished(),
-    };
+    settings = getSettings();
   } catch {
-    return {
-      settings: {
-        maghribIqamaOffset: 10,
-        ishaIqamaOffset: 10,
-        whatsappUrl: '',
-        socialLinks: {} as Record<string, string>,
-      },
-      series: [],
-      upcomingEvents: [],
-      archivedEvents: [],
-    };
+    // Use default settings when DB is unavailable
   }
+
+  let upcomingEvents: ReturnType<typeof eventsRepo.findUpcomingPublished> = [];
+  let archivedEvents: ReturnType<typeof eventsRepo.findArchivedPublished> = [];
+  try {
+    upcomingEvents = eventsRepo.findUpcomingPublished();
+    archivedEvents = eventsRepo.findArchivedPublished();
+  } catch {
+    upcomingEvents = [];
+    archivedEvents = [];
+  }
+
+  const series = seriesRepo.findPublicVisible();
+
+  return { settings, series, upcomingEvents, archivedEvents };
 }
 
 /**

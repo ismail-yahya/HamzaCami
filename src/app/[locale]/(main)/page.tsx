@@ -51,34 +51,39 @@ export async function generateMetadata({
 }
 
 function safeLoadDbData() {
+  let settings = {
+    id: 1,
+    fajrIqamaOffset: 30,
+    dhuhrIqamaOffset: 10,
+    asrIqamaOffset: 10,
+    maghribIqamaOffset: 10,
+    ishaIqamaOffset: 10,
+    phoneNumber: '',
+    whatsappUrl: '',
+    email: '',
+    socialLinks: {},
+    impactStats: {},
+    updatedAt: Date.now(),
+  };
   try {
-    const settings = getSettings();
-    const upcomingEvents = eventsRepo.findUpcomingPublished();
-    const nearestEvent = selectNearestUpcomingEvent(upcomingEvents);
-    const visibleSeries = seriesRepo.findPublicVisible();
-    const guestScholars = scholarsRepo.findAll();
-    return { settings, nearestEvent, visibleSeries, guestScholars };
+    settings = getSettings();
   } catch {
-    return {
-      settings: {
-        id: 1,
-        fajrIqamaOffset: 30,
-        dhuhrIqamaOffset: 10,
-        asrIqamaOffset: 10,
-        maghribIqamaOffset: 10,
-        ishaIqamaOffset: 10,
-        phoneNumber: '',
-        whatsappUrl: '',
-        email: '',
-        socialLinks: {},
-        impactStats: {},
-        updatedAt: Date.now(),
-      },
-      nearestEvent: null,
-      visibleSeries: [],
-      guestScholars: [],
-    };
+    // Use default settings when DB is unavailable
   }
+
+  let nearestEvent: ReturnType<typeof selectNearestUpcomingEvent> = null;
+  try {
+    nearestEvent = selectNearestUpcomingEvent(
+      eventsRepo.findUpcomingPublished(),
+    );
+  } catch {
+    nearestEvent = null;
+  }
+
+  const visibleSeries = seriesRepo.findPublicVisible();
+  const guestScholars = scholarsRepo.findAll();
+
+  return { settings, nearestEvent, visibleSeries, guestScholars };
 }
 
 /**
