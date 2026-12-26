@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { and, asc, desc, eq, gte, lt } from 'drizzle-orm';
 import { getDb } from '@/db';
+import { getDefaultGuestEvents } from '@/db/default-data';
 import { guestEvents, type GuestEventRow } from '@/db/schema';
 import { NotFoundError } from '@/lib/errors';
 import { getArchiveCutoffEpoch } from '@/services/domain/event-lifecycle';
@@ -61,38 +62,72 @@ function mapRow(row: GuestEventRow): GuestEvent {
   };
 }
 
+function mapDefaultEvents(nowMs: number): GuestEvent[] {
+  return getDefaultGuestEvents(nowMs).map((item, idx) => ({
+    id: `default-event-${idx + 1}`,
+    title: item.title,
+    speakerName: item.speakerName,
+    shortNote: item.shortNote,
+    speakerImage: item.speakerImage ?? null,
+    startsAtIso: item.startsAtIso,
+    startsAtEpoch: item.startsAtEpoch,
+    recordedVideoUrl: item.recordedVideoUrl ?? null,
+    isPublished: item.isPublished ?? true,
+    createdAt: nowMs,
+    updatedAt: nowMs,
+  }));
+}
+
 /** Returns published upcoming events ordered by earliest start time. */
 export function findUpcomingPublished(nowMs = Date.now()): GuestEvent[] {
   const cutoff = getArchiveCutoffEpoch(nowMs);
-  const rows = getDb()
-    .select()
-    .from(guestEvents)
-    .where(
-      and(
-        eq(guestEvents.isPublished, true),
-        gte(guestEvents.startsAtEpoch, cutoff),
-      ),
-    )
-    .orderBy(asc(guestEvents.startsAtEpoch))
-    .all();
-  return rows.map(mapRow);
+  try {
+    const rows = getDb()
+      .select()
+      .from(guestEvents)
+      .where(
+        and(
+          eq(guestEvents.isPublished, true),
+          gte(guestEvents.startsAtEpoch, cutoff),
+        ),
+      )
+      .orderBy(asc(guestEvents.startsAtEpoch))
+      .all();
+    if (rows.length > 0) {
+      return rows.map(mapRow);
+    }
+  } catch {
+    // Fallback below
+  }
+  return mapDefaultEvents(nowMs)
+    .filter((e) => e.isPublished && e.startsAtEpoch >= cutoff)
+    .sort((a, b) => a.startsAtEpoch - b.startsAtEpoch);
 }
 
 /** Returns published archived events ordered newest first. */
 export function findArchivedPublished(nowMs = Date.now()): GuestEvent[] {
   const cutoff = getArchiveCutoffEpoch(nowMs);
-  const rows = getDb()
-    .select()
-    .from(guestEvents)
-    .where(
-      and(
-        eq(guestEvents.isPublished, true),
-        lt(guestEvents.startsAtEpoch, cutoff),
-      ),
-    )
-    .orderBy(desc(guestEvents.startsAtEpoch))
-    .all();
-  return rows.map(mapRow);
+  try {
+    const rows = getDb()
+      .select()
+      .from(guestEvents)
+      .where(
+        and(
+          eq(guestEvents.isPublished, true),
+          lt(guestEvents.startsAtEpoch, cutoff),
+        ),
+      )
+      .orderBy(desc(guestEvents.startsAtEpoch))
+      .all();
+    if (rows.length > 0) {
+      return rows.map(mapRow);
+    }
+  } catch {
+    // Fallback below
+  }
+  return mapDefaultEvents(nowMs)
+    .filter((e) => e.isPublished && e.startsAtEpoch < cutoff)
+    .sort((a, b) => b.startsAtEpoch - a.startsAtEpoch);
 }
 
 /** Returns all guest events ordered newest first. */

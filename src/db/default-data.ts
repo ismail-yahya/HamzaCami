@@ -1,3 +1,4 @@
+import type { CreateGuestEventInput } from '@/db/repositories/events-repo';
 import type { CreateGuestScholarInput } from '@/db/repositories/scholars-repo';
 import type { CreateLectureSeriesInput } from '@/db/repositories/series-repo';
 
@@ -607,3 +608,122 @@ export const DEFAULT_GUEST_SCHOLARS: CreateGuestScholarInput[] = [
     displayOrder: 59,
   },
 ];
+
+/**
+ * Default upcoming and archived special guest events used by `scripts/seed-dev.ts`
+ * and as an automatic runtime fallback when the database is empty or unavailable.
+ */
+export function getDefaultGuestEvents(nowMs = Date.now()): CreateGuestEventInput[] {
+  const dayMs = 24 * 60 * 60 * 1000;
+  return [
+    {
+      title: {
+        ar: 'سكرات الموت وحسن الخاتمة',
+        tr: 'Ölüm Anı ve Güzel Son',
+        en: 'Moments of Passing & a Good Ending',
+      },
+      speakerName: {
+        ar: 'د. أحمد شاكر',
+        tr: 'Dr. Ahmed Şakir',
+        en: 'Dr. Ahmad Shaker',
+      },
+      shortNote: {
+        ar: 'محاضرة خاصة في جامع حمزة بباشاك شهير، مع ترجمة فورية عبر Baian.ai.',
+        tr: 'Başakşehir Hamza Camii özel konferansı, Baian.ai ile anlık çeviri.',
+        en: 'Special lecture at Hamza Mosque, Başakşehir, with live translation via Baian.ai.',
+      },
+      speakerImage: '/images/speaker-podium-1.webp',
+      startsAtIso: new Date(nowMs + 7 * dayMs).toISOString(),
+      startsAtEpoch: nowMs + 7 * dayMs,
+      isPublished: true,
+    },
+    {
+      title: {
+        ar: 'المعرفة إلى المحبة',
+        tr: 'Marifetten Muhabbete',
+        en: 'From Knowledge to Love',
+      },
+      speakerName: {
+        ar: 'الشيخ ياسين العمري',
+        tr: 'Şeyh Yasin el-Umari',
+        en: 'Sheikh Yassin al-Omari',
+      },
+      shortNote: {
+        ar: 'محاضرة مسجّلة في جامع حمزة بباشاك شهير.',
+        tr: 'Başakşehir Hamza Camii’nde kaydedilmiş özel ders.',
+        en: 'Recorded lecture hosted at Hamza Mosque, Başakşehir.',
+      },
+      speakerImage: 'https://i.ytimg.com/vi/OUzRr16UAAI/hqdefault.jpg',
+      recordedVideoUrl: 'https://www.youtube.com/watch?v=OUzRr16UAAI',
+      startsAtIso: new Date(nowMs - 3 * dayMs).toISOString(),
+      startsAtEpoch: nowMs - 3 * dayMs,
+      isPublished: true,
+    },
+    {
+      title: {
+        ar: 'أنت تستمتع بما يستمتع به أهل الجنّة!',
+        tr: 'Cennet Ehlinin Nimetlendiği Şeyle Nimetleniyorsun!',
+        en: 'You Enjoy What the People of Paradise Enjoy!',
+      },
+      speakerName: {
+        ar: 'الشيخ ياسين العمري',
+        tr: 'Şeyh Yasin el-Umari',
+        en: 'Sheikh Yassin al-Omari',
+      },
+      shortNote: {
+        ar: 'محاضرة إيمانية مسجّلة في جامع حمزة.',
+        tr: 'Hamza Camii’nde kaydedilmiş imani sohbet.',
+        en: 'Recorded spiritual lecture at Hamza Mosque.',
+      },
+      speakerImage: 'https://i.ytimg.com/vi/tRopVaU_xp0/hqdefault.jpg',
+      recordedVideoUrl: 'https://www.youtube.com/watch?v=tRopVaU_xp0',
+      startsAtIso: new Date(nowMs - 8 * dayMs).toISOString(),
+      startsAtEpoch: nowMs - 8 * dayMs,
+      isPublished: true,
+    },
+    {
+      title: {
+        ar: 'فضل اتباع جنازة المسلم | أنوار الصحيح (54)',
+        tr: 'Müslümanın Cenazesine Katılmanın Fazileti | Envaru’s-Sahih (54)',
+        en: 'Virtue of Attending a Muslim’s Funeral | Anwar al-Sahih (54)',
+      },
+      speakerName: {
+        ar: 'د. عبد الوهاب الطريري',
+        tr: 'Dr. Abdülvehhab et-Turayri',
+        en: 'Dr. Abdulwahhab al-Turayri',
+      },
+      shortNote: {
+        ar: 'من سلسلة أنوار الصحيح في شرح مختصر البخاري.',
+        tr: 'Muhtasar Sahih-i Buhari şerhi Envaru’s-Sahih serisinden.',
+        en: 'From the Anwar al-Sahih commentary on abridged Sahih al-Bukhari.',
+      },
+      speakerImage: 'https://i.ytimg.com/vi/Cuvq-wOXu0c/hqdefault.jpg',
+      recordedVideoUrl: 'https://www.youtube.com/watch?v=Cuvq-wOXu0c',
+      startsAtIso: new Date(nowMs - 14 * dayMs).toISOString(),
+      startsAtEpoch: nowMs - 14 * dayMs,
+      isPublished: true,
+    },
+    {
+      title: {
+        ar: 'وضوح العقيدة الإسلامية | إدراك (21)',
+        tr: 'İslam Akidesinin Açıklığı | İdrak (21)',
+        en: 'Clarity of Islamic Creed | Idrak (21)',
+      },
+      speakerName: {
+        ar: 'الشيخ زين خيرالله',
+        tr: 'Şeyh Zeyn Hayrullah',
+        en: 'Sheikh Zain Khairallah',
+      },
+      shortNote: {
+        ar: 'ضمن سلسلة إدراك للقضايا الشبابية المعاصرة.',
+        tr: 'Gençlere yönelik İdrak buluşmaları kapsamında.',
+        en: 'Part of the Idrak series addressing youth questions.',
+      },
+      speakerImage: 'https://i.ytimg.com/vi/AYWJ6chf9j8/hqdefault.jpg',
+      recordedVideoUrl: 'https://www.youtube.com/watch?v=AYWJ6chf9j8',
+      startsAtIso: new Date(nowMs - 21 * dayMs).toISOString(),
+      startsAtEpoch: nowMs - 21 * dayMs,
+      isPublished: true,
+    },
+  ];
+}
