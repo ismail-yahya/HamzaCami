@@ -201,41 +201,41 @@ export function WeeklyScheduleSummary({
                     </span>
                   </div>
 
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-navy-950 text-sm font-extrabold sm:text-base">
-                        {resolveLocaleText(item.title, locale)}
-                      </h3>
-                      {item.status === 'Paused' && (
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                          {pausedLabel}
+                  <div className="flex min-w-0 flex-1 items-center justify-between gap-3">
+                    <div className="min-w-0 flex-1 space-y-0.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-navy-950 text-sm font-extrabold sm:text-base">
+                          {resolveLocaleText(item.title, locale)}
+                        </h3>
+                        {item.status === 'Paused' && (
+                          <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                            {pausedLabel}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-navy-950/70 flex items-center gap-1.5 text-xs font-medium">
+                        <User
+                          className="text-gold-600 h-3.5 w-3.5 shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span className="truncate">
+                          {resolveLocaleText(item.teacherName, locale)}
                         </span>
-                      )}
+                      </p>
                     </div>
-                    <p className="text-navy-950/70 flex items-center gap-1.5 text-xs font-medium">
-                      <User
-                        className="text-gold-600 h-3.5 w-3.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span className="truncate">
-                        {resolveLocaleText(item.teacherName, locale)}
-                      </span>
-                    </p>
-                  </div>
 
-                  {item.playlistUrl && (
-                    <div className="lg:shrink-0">
+                    {item.playlistUrl && (
                       <a
                         href={item.playlistUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="border-gold-500/40 bg-gold-100/50 text-navy-950 hover:border-navy-950 hover:bg-navy-950 hover:text-gold-400 inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition"
+                        className="border-gold-500/40 bg-gold-100/50 text-navy-950 hover:border-navy-950 hover:bg-navy-950 hover:text-gold-400 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-bold whitespace-nowrap transition sm:min-h-11 sm:px-3.5"
                       >
-                        <PlayCircle className="h-4 w-4" aria-hidden="true" />
+                        <PlayCircle className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                         <span>{watchLabel}</span>
                       </a>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </li>
               );
             })}

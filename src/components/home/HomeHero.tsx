@@ -70,26 +70,26 @@ export function HomeHero({
               {subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-nowrap items-center gap-2.5 pt-1 sm:flex-wrap sm:gap-3.5">
               <Link
                 href="/programs"
-                className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-navy-950 px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-lg sm:text-base"
+                className="group inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full bg-navy-950 px-4 py-3 text-xs font-bold whitespace-nowrap text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-lg sm:flex-none sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 <Calendar
-                  className="h-4 w-4 text-gold-400 sm:h-5 sm:w-5"
+                  className="h-4 w-4 shrink-0 text-gold-400 sm:h-5 sm:w-5"
                   aria-hidden="true"
                 />
                 <span>{primaryCta}</span>
                 <ArrowRight
-                  className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                  className="hidden h-4 w-4 transition-transform group-hover:translate-x-1 sm:block sm:h-5 sm:w-5 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                   aria-hidden="true"
                 />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-navy-950 bg-white/70 px-7 py-3.5 text-sm font-bold text-navy-950 transition-all duration-300 hover:bg-navy-950 hover:text-white sm:text-base"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-navy-950 bg-white/70 px-4 py-3 text-xs font-bold whitespace-nowrap text-navy-950 transition-all duration-300 hover:bg-navy-950 hover:text-white sm:flex-none sm:gap-2 sm:px-7 sm:py-3.5 sm:text-base"
               >
-                <MapPin className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                <MapPin className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>{secondaryCta}</span>
               </Link>
             </div>

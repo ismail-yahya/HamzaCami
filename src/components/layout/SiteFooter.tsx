@@ -14,11 +14,15 @@ function safeGetContact() {
     return {
       phoneNumber: settings.phoneNumber || '+90 505 679 39 23',
       email: settings.email || 'info@hamzacami.com',
+      mapLocationUrl:
+        settings.socialLinks.mapLocation ||
+        'https://maps.app.goo.gl/MPUZ6bPm4gqTvA186',
     };
   } catch {
     return {
       phoneNumber: '+90 505 679 39 23',
       email: 'info@hamzacami.com',
+      mapLocationUrl: 'https://maps.app.goo.gl/MPUZ6bPm4gqTvA186',
     };
   }
 }
@@ -114,13 +118,20 @@ export async function SiteFooter() {
         <div className="space-y-3 text-start text-sm md:col-span-4">
           <p className="font-semibold text-white">{t('contactTitle')}</p>
           <ul className="space-y-3">
-            <li className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold-500/25 bg-navy-900/80 text-gold-400">
-                <MapPin className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="leading-relaxed text-white/75">
-                {t('address')}
-              </span>
+            <li>
+              <a
+                href={contact.mapLocationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-start gap-3 text-white/75 transition hover:text-gold-400"
+              >
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold-500/25 bg-navy-900/80 text-gold-400 transition group-hover:border-gold-400/60">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <span className="leading-relaxed underline-offset-4 group-hover:underline">
+                  {t('address')}
+                </span>
+              </a>
             </li>
             <li>
               <a

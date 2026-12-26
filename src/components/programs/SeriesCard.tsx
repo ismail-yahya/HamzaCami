@@ -119,7 +119,7 @@ export function SeriesCard({
     <article className="group border-border-subtle hover:border-gold-500/60 relative flex flex-col overflow-hidden rounded-2xl border bg-white text-start shadow-[0_8px_24px_-14px_rgba(10,22,40,0.08)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-16px_rgba(10,22,40,0.16)]">
       {/* Cover Image with Overlaid Day + Time (or Slim Royal Navy Ribbon) */}
       {series.coverImage ? (
-        <div className="bg-navy-950 relative h-40 w-full overflow-hidden">
+        <div className="bg-navy-950 relative aspect-video w-full overflow-hidden">
           <img
             src={
               series.coverImage.startsWith('/') ||
@@ -128,7 +128,7 @@ export function SeriesCard({
                 : `/api/uploads/${series.coverImage}`
             }
             alt={title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
           />
           <div
             aria-hidden="true"

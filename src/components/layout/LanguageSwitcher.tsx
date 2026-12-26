@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, ChevronDown, Globe } from 'lucide-react';
+import { Check, Globe } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   DropdownMenu,
@@ -40,10 +40,6 @@ export function LanguageSwitcher({
   const t = useTranslations('nav');
   const pathname = usePathname();
   const router = useRouter();
-
-  const currentOption =
-    LOCALE_OPTIONS.find((opt) => opt.code === activeLocale) ??
-    LOCALE_OPTIONS[0];
 
   const handleSelect = (code: (typeof LOCALE_OPTIONS)[number]['code']) => {
     router.replace(pathname, { locale: code });
@@ -97,29 +93,21 @@ export function LanguageSwitcher({
           type="button"
           aria-label={t('languageLabel')}
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full border text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-gold-500',
+            'inline-flex items-center justify-center rounded-full border transition focus-visible:outline-2 focus-visible:outline-gold-500',
             tone === 'light'
               ? compact
-                ? 'h-9 border-border-subtle bg-white/90 px-2.5 text-navy-950 shadow-xs hover:border-gold-500 hover:text-gold-600'
-                : 'h-10 border-border-subtle bg-white/90 px-3 text-navy-950 shadow-xs hover:border-gold-500 hover:text-gold-600'
+                ? 'h-9 w-9 border-border-subtle bg-white/90 text-navy-950 shadow-xs hover:border-gold-500 hover:text-gold-600'
+                : 'h-10 w-10 border-border-subtle bg-white/90 text-navy-950 shadow-xs hover:border-gold-500 hover:text-gold-600'
               : compact
-                ? 'h-8 border-white/20 bg-white/15 px-2 text-white hover:bg-white/25'
-                : 'h-10 border-white/20 bg-white/15 px-3 text-white hover:bg-white/25',
+                ? 'h-8 w-8 border-white/20 bg-white/15 text-white hover:bg-white/25'
+                : 'h-10 w-10 border-white/20 bg-white/15 text-white hover:bg-white/25',
             className,
           )}
         >
           <Globe
             className={cn(
-              'h-3.5 w-3.5',
+              'h-4 w-4',
               tone === 'light' ? 'text-gold-600' : 'text-gold-400',
-            )}
-            aria-hidden="true"
-          />
-          <span>{currentOption.short}</span>
-          <ChevronDown
-            className={cn(
-              'h-3 w-3',
-              tone === 'light' ? 'text-navy-950/60' : 'text-white/75',
             )}
             aria-hidden="true"
           />
