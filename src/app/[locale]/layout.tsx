@@ -36,6 +36,14 @@ export async function generateMetadata({
     metadataBase: new URL(siteUrl),
     title: t('title'),
     description: t('description'),
+    alternates: {
+      canonical: `${siteUrl}/${locale}`,
+      languages: {
+        ar: `${siteUrl}/ar`,
+        tr: `${siteUrl}/tr`,
+        en: `${siteUrl}/en`,
+      },
+    },
     icons: {
       icon: '/images/logo.webp',
       shortcut: '/images/logo.webp',
@@ -80,6 +88,25 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hamzacami.com';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Mosque',
+    name: 'Hamza Mosque & Foundation | مؤسسة وجامع حمزة',
+    alternateName: 'HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ',
+    url: `${siteUrl}/${locale}`,
+    logo: `${siteUrl}/images/logo.webp`,
+    image: `${siteUrl}/images/hero-mosque.webp`,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Ziya Gökalp, Karacaoğlan Sk No:12',
+      addressLocality: 'Başakşehir',
+      addressRegion: 'İstanbul',
+      postalCode: '34100',
+      addressCountry: 'TR',
+    },
+  };
+
   return (
     <html
       lang={locale}
@@ -87,6 +114,10 @@ export default async function LocaleLayout({
       className={`${ibmPlexArabic.variable} ${inter.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-surface text-navy-950 antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <NextIntlClientProvider messages={messages}>
           {children}
         </NextIntlClientProvider>
