@@ -51,7 +51,7 @@ export async function generateMetadata({
 }
 
 function safeLoadDbData() {
-  let settings = {
+  let settings: ReturnType<typeof getSettings> = {
     id: 1,
     fajrIqamaOffset: 30,
     dhuhrIqamaOffset: 10,
@@ -71,7 +71,7 @@ function safeLoadDbData() {
     // Use default settings when DB is unavailable
   }
 
-  let nearestEvent: ReturnType<typeof selectNearestUpcomingEvent> = null;
+  let nearestEvent: eventsRepo.GuestEvent | null = null;
   try {
     nearestEvent = selectNearestUpcomingEvent(
       eventsRepo.findUpcomingPublished(),
