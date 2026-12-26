@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { asc, eq } from 'drizzle-orm';
 import { getDb } from '@/db';
+import { DEFAULT_GUEST_SCHOLARS } from '@/db/default-data';
 import { guestScholars, type GuestScholarRow } from '@/db/schema';
 import { NotFoundError } from '@/lib/errors';
 import type { LocalizedString } from '@/services/domain/locale-fallback';
@@ -40,14 +41,30 @@ function mapRow(row: GuestScholarRow): GuestScholar {
   };
 }
 
+function getDefaultGuestScholars(): GuestScholar[] {
+  const now = 0;
+  return DEFAULT_GUEST_SCHOLARS.map((item, idx) => ({
+    id: `default-scholar-${idx + 1}`,
+    name: item.name,
+    image: item.image ?? null,
+    displayOrder: item.displayOrder ?? idx + 1,
+    createdAt: now,
+    updatedAt: now,
+  }));
+}
+
 /** Returns all guest scholars ordered by `displayOrder`, then creation time. */
 export function findAll(): GuestScholar[] {
-  const rows = getDb()
-    .select()
-    .from(guestScholars)
-    .orderBy(asc(guestScholars.displayOrder), asc(guestScholars.createdAt))
-    .all();
-  return rows.map(mapRow);
+  try {
+    const rows = getDb()
+      .select()
+      .from(guestScholars)
+      .orderBy(asc(guestScholars.displayOrder), asc(guestScholars.createdAt))
+      .all();
+    return rows.length > 0 ? rows.map(mapRow) : getDefaultGuestScholars();
+  } catch {
+    return getDefaultGuestScholars();
+  }
 }
 
 /** Finds a single guest scholar by ID or returns `null`. */

@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { asc, eq, ne } from 'drizzle-orm';
 import { getDb } from '@/db';
+import { DEFAULT_LECTURE_SERIES } from '@/db/default-data';
 import { lectureSeries, type LectureSeriesRow } from '@/db/schema';
 import { NotFoundError } from '@/lib/errors';
 import type { LocalizedString } from '@/services/domain/locale-fallback';
@@ -73,15 +74,38 @@ function mapRow(row: LectureSeriesRow): LectureSeries {
   };
 }
 
+function getDefaultLectureSeries(): LectureSeries[] {
+  const now = 0;
+  return DEFAULT_LECTURE_SERIES.map((item, idx) => ({
+    id: `default-series-${idx + 1}`,
+    title: item.title,
+    teacherName: item.teacherName,
+    description: item.description,
+    coverImage: item.coverImage ?? null,
+    dayOfWeek: item.dayOfWeek,
+    timingMode: item.timingMode,
+    fixedTime: item.fixedTime ?? null,
+    playlistUrl: item.playlistUrl ?? null,
+    status: item.status ?? 'Active',
+    displayOrder: item.displayOrder ?? idx + 1,
+    createdAt: now,
+    updatedAt: now,
+  }));
+}
+
 /** Returns public-visible (`Active` or `Paused`) lecture series ordered by `displayOrder`. */
 export function findPublicVisible(): LectureSeries[] {
-  const rows = getDb()
-    .select()
-    .from(lectureSeries)
-    .where(ne(lectureSeries.status, 'Hidden'))
-    .orderBy(asc(lectureSeries.displayOrder))
-    .all();
-  return rows.map(mapRow);
+  try {
+    const rows = getDb()
+      .select()
+      .from(lectureSeries)
+      .where(ne(lectureSeries.status, 'Hidden'))
+      .orderBy(asc(lectureSeries.displayOrder))
+      .all();
+    return rows.length > 0 ? rows.map(mapRow) : getDefaultLectureSeries();
+  } catch {
+    return getDefaultLectureSeries();
+  }
 }
 
 /** Returns all lecture series ordered by `displayOrder`. */
