@@ -1,0 +1,21 @@
+# Environment files
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Build and dependencies
+.next/
+out/
+node_modules/
+
+# Persistent data & SQLite artifacts
+data/
+*.db
+*.db-shm
+*.db-wal
+*.db*
+
+# Misc
+.DS_Store
+*.log

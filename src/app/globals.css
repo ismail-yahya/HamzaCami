@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0a1628;
+  --color-navy-900: #0f213d;
+  --color-navy-800: #18325a;
+  --color-navy-700: #23477b;
+  --color-gold-600: #b0852a;
+  --color-gold-500: #c99b3b;
+  --color-gold-400: #ddb861;
+  --color-gold-100: #f9f2e1;
+  --color-surface: #fafaf8;
+  --color-surface-card: #ffffff;
+  --color-border-subtle: #e5e7eb;
+  --font-sans: var(--font-ibm-plex-arabic), var(--font-inter), system-ui, sans-serif;
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--color-surface);
+  color: var(--color-navy-950);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
+}
+
+@keyframes scholars-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scholars-marquee {
+  animation: scholars-marquee 24s linear infinite;
+}
+
+.animate-scholars-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ornament-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ornament-spin {
+  animation: ornament-spin 60s linear infinite;
+}
+
+.animate-ornament-spin-reverse {
+  animation: ornament-spin 45s linear infinite reverse;
+}
+
+.animate-ornament-spin-slow {
+  animation: ornament-spin 90s linear infinite;
+}
+
+@keyframes ornament-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.animate-ornament-pulse {
+  animation: ornament-pulse 6s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 220ms var(--ease-cinematic) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scholars-marquee,
+  .animate-ornament-spin,
+  .animate-ornament-spin-reverse,
+  .animate-ornament-spin-slow,
+  .animate-ornament-pulse,
+  .animate-fade-in {
+    animation: none;
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "metadata": {
+    "title": "Hamza Mosque & Foundation",
+    "description": "Official website of Hamza Mosque & Foundation in Başakşehir, Istanbul"
+  },
+  "common": {
+    "loading": "Loading...",
+    "freeBadge": "100% Free"
+  },
+  "nav": {
+    "brand": "Hamza Foundation — Başakşehir, Istanbul",
+    "brandShort": "Hamza Mosque",
+    "brandLocation": "Başakşehir, Istanbul",
+    "home": "Home",
+    "programs": "Classes & Lectures",
+    "services": "Mosque Services",
+    "about": "About",
+    "contact": "Contact Us",
+    "menu": "Menu",
+    "close": "Close",
+    "languageLabel": "Change language",
+    "navigationLabel": "Main navigation"
+  },
+  "footer": {
+    "bio": "Hamza Mosque — a mosque and community center in Başakşehir, built and cared for so it stays open for prayer, free education, and neighborhood service.",
+    "legalName": "HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ",
+    "regNumberLabel": "Registration No",
+    "officialNotice": "hamzacami.com is the official website of HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ, a non-profit religious association registered with the Turkish Ministry of Interior (Registration No: 34-206-146).",
+    "quickLinks": "Quick Links",
+    "visitAndContact": "Visit & Contact",
+    "linksHub": "Our Links",
+    "privacy": "Privacy Policy",
+    "contactTitle": "Contact",
+    "address": "Ziya Gökalp, Karacaoğlan Sk No:12, 34100 Başakşehir/İstanbul",
+    "copyright": "© 2026 HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ. All rights reserved. All photos were taken at Hamza Mosque in Başakşehir, Istanbul."
+  },
+  "home": {
+    "metaTitle": "Hamza Mosque & Foundation | Başakşehir, Istanbul",
+    "metaDescription": "A mosque and community center in Başakşehir; we establish the five daily prayers, teach Quran and Tajweed for free, and broadcast our weekly lessons live with instant translation into multiple languages.",
+    "heroBadge": "Başakşehir, Istanbul",
+    "heroTitle": "Hamza Mosque & Foundation",
+    "heroTitleLine1": "Hamza Mosque",
+    "heroTitleLine2": "& Foundation",
+    "heroSubtitle": "A mosque and community center in Başakşehir; we establish the five daily prayers, teach Quran and Tajweed for free, and broadcast our weekly lessons live with instant translation into multiple languages.",
+    "heroPrimaryCta": "Class Schedule",
+    "heroSecondaryCta": "Find the Mosque",
+    "heroPillLive": "Live Translation · Baian.ai",
+    "heroPillFree": "100% Free Education",
+    "heroProof": {
+      "followersValue": "+243K",
+      "followersLabel": "followers online",
+      "studentsValue": "+340",
+      "studentsLabel": "Quran students",
+      "fridayValue": "~1,000",
+      "fridayLabel": "Friday worshippers"
+    },
+    "legalStrip": "A non-profit religious association officially registered with the Turkish Ministry of Interior as HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ — Registration No: 34-206-146",
+    "legalStripCta": "Learn about our foundation & story ←",
+    "snapshotTitle": "More Than a Mosque.. A Thriving Community Life",
+    "snapshotCta": "Explore all mosque services ←",
+    "snapshot": {
+      "quranTitle": "Education & Quran Circles",
+      "quranBody": "Over 340 students learn recitation, Tajweed, and memorization for free in small circles for all ages, with a dedicated track for certified Ijazah.",
+      "quranAlt": "Quran study circles at Hamza Mosque",
+      "fridayTitle": "Friday Sermon & Live Translation",
+      "fridayBody": "Around 1,000 worshippers gather every Friday across three floors. The sermon is delivered in Turkish and translated live into Arabic, English, and more via Baian.ai.",
+      "fridayAlt": "Hamza Mosque lecture hall and Friday prayer",
+      "communityTitle": "Community Life, Library & Ramadan",
+      "communityBody": "A library stocked with Tafsir, Hadith, and Fiqh references, open sessions with the Imam, and over 2,000 free Ramadan iftar meals served annually.",
+      "communityAlt": "Ramadan iftar table at Hamza Mosque"
+    },
+    "impactTitle": "A Congregation Reaching Far Beyond Başakşehir",
+    "impactSubtitle": "Every lesson taught in the mosque is recorded and published, reaching hundreds of thousands around the world in their own languages.",
+    "impactWhatsappCta": "Join our WhatsApp channel for class alerts & news",
+    "impactStats": {
+      "followersValue": "243K+",
+      "followersLabel": "Followers across our social platforms",
+      "instagramValue": "11.1M",
+      "instagramLabel": "Views in 30 days on Instagram (145.6K followers)",
+      "youtubeValue": "10.5M",
+      "youtubeLabel": "Views on YouTube (71.1K subscribers)",
+      "facebookValue": "27K",
+      "facebookLabel": "Facebook followers + active presence on TikTok (@hamza.cami)"
+    }
+  },
+  "programs": {
+    "metaTitle": "Classes & Scholarly Lectures | Hamza Mosque",
+    "metaDescription": "Five ongoing scholarly series in spiritual purification, Tafsir, Hadith, women's and youth topics, plus special visiting scholars.",
+    "title": "Classes & Scholarly Lectures",
+    "subtitle": "Five ongoing scholarly series covering spiritual purification, Tafsir, Hadith, women's and youth topics, along with periodic hosting of prominent scholars; held in person at Hamza Mosque in Başakşehir and streamed live on YouTube with instant translation.",
+    "upcomingTitle": "Upcoming Special Events & Visiting Scholars"
+  },
+  "services": {
+    "metaTitle": "Mosque & Community Services | Hamza Mosque",
+    "metaDescription": "Prayer, education, and caring for our neighbors through every season and milestone under the guidance of Imam Sheikh Ali Sağ.",
+    "title": "Mosque & Community Services",
+    "intro": "Prayer, education, and caring for our neighbors through every season and milestone. Everything Hamza Mosque opens its doors for under the guidance of Imam Sheikh Ali Sağ.",
+    "tabsLabel": "Service categories",
+    "tabs": {
+      "daily": {
+        "label": "Every Day",
+        "title": "Five Daily Prayers, Open Library & Imam Consultation",
+        "body": "Imam Ali Sağ leads the five daily prayers for an average of 150 worshippers each day. The main hall, women's prayer space, and ablution facilities are open all day with no fees or membership, alongside an open library and walk-in counseling."
+      },
+      "weekly": {
+        "label": "Every Week",
+        "title": "Friday Prayer, Quran Circles & Weekly Series",
+        "body": "Around 1,000 worshippers attend Friday prayer with live translation via Baian.ai, alongside Quran and Tajweed circles for children, youth, and adults, and five weekly scholarly series streamed live with instant translation."
+      },
+      "lifeEvents": {
+        "label": "When You Need Us",
+        "title": "Life Events (Nikah, Funerals & Shahadah)",
+        "body": "Conducting Islamic marriage contracts, leading funeral prayers and assisting families with burial arrangements, and welcoming new Muslims with clear guidance and a warm community."
+      },
+      "yearly": {
+        "label": "Throughout the Year",
+        "title": "Ramadan, Eid & Seasonal Gatherings",
+        "body": "Over 2,000 free Ramadan iftar meals annually, Tarawih, Tahajjud, I'tikaf, and Suhoor, the first ten days of Dhul-Hijjah, Eid al-Fitr and Eid al-Adha, Islamic New Year, and Ashura."
+      }
+    },
+    "ijazah": {
+      "title": "Quran Ijazah Program (Connected Chain)",
+      "description": "For those seeking to perfect their recitation and earn an Ijazah with an unbroken chain to the Prophet ﷺ, we arrange a certified teacher to accompany them through completion.",
+      "cta": "Request an Ijazah Teacher"
+    },
+    "lifeEventsCta": "Contact Administration to Arrange",
+    "freeBanner": {
+      "title": "All Mosque Services Are Completely Free",
+      "description": "There are no fees, subscriptions, or memberships for any service; registration is only needed for Quran circles and special classes. Most of what happens at Hamza Mosque is carried by neighborhood volunteers—from cooking in Ramadan to teaching, filming, and organizing.",
+      "quranCta": "Register for Quran Circles",
+      "volunteerCta": "Join Our Volunteers"
+    }
+  },
+  "about": {
+    "metaTitle": "About Hamza Mosque & Foundation | Our Story & Mission",
+    "metaDescription": "Founded by neighbors to build their mosque with their own hands; today its congregation and impact reach far beyond the street it stands on.",
+    "title": "About Hamza Mosque & Foundation",
+    "story": "In 2014, the Ziya Gökalp neighborhood of Başakşehir had no mosque or community center for prayer or teaching children the Quran. Founder İsmail Karavancı and local residents registered HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ with one goal: to build and sustain this mosque. After more than five years of fundraising and construction (in cooperation with Emlak Konut), Hamza Mosque officially opened in early 2020 as a vibrant mosque, school, and community center.",
+    "vision": {
+      "title": "Our Vision",
+      "body": "A mosque the neighborhood trusts and returns to: open every day, completely free to learn in, with one door open to everyone regardless of language."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "body": "To keep Hamza Mosque open every day for those around it, and to share what happens inside with everyone beyond in a language they understand: a place of prayer, a free Quran school, and a table open to all."
+    },
+    "covenant": {
+      "title": "Our Covenant",
+      "body": "Hamza Mosque is a trust placed in our hands; a house of worship and a neighborhood institution meant to endure long after those serving it today."
+    },
+    "values": {
+      "title": "Our Seven Values",
+      "v1": { "title": "Sincerity", "body": "We do this for Allah; nothing here is run for a name, fee, or audience." },
+      "v2": { "title": "Reliable Knowledge", "body": "Quran and Sunnah taught by qualified scholars who cite their sources; when a question goes beyond what we know, we say so and point to those who do." },
+      "v3": { "title": "Openness", "body": "No one is asked where they came from, what they know, or what they can pay; one door, open equally to all." },
+      "v4": { "title": "Community", "body": "People pray together and stay; tea after evening lessons is part of the program, not an extra." },
+      "v5": { "title": "Mercy", "body": "People come in difficult times and are met with compassion; what is shared with the Imam stays with the Imam." },
+      "v6": { "title": "Service", "body": "Almost everything here runs on neighborhood volunteers—cooking, teaching, filming, and resetting chairs late at night." },
+      "v7": { "title": "Trust & Excellence", "body": "What is raised for the mosque is spent on the mosque, and every figure we publish is backed by the association." }
+    },
+    "facilities": {
+      "title": "Available Facilities",
+      "f1": "Dedicated women's prayer space",
+      "f2": "Elevator connecting all three floors (basement, main hall, upper floor)",
+      "f3": "Parking spaces",
+      "f4": "Public library and Islamic references",
+      "f5": "Ablution facilities",
+      "f6": "Upper balcony & terrace (open on Fridays, Eid, last ten nights, and iftar)"
+    },
+    "stats": {
+      "capacity": { "value": "600", "label": "Main prayer hall capacity" },
+      "area": { "value": "240 m²", "label": "Indoor space across 3 floors (on 400 m² land)" },
+      "students": { "value": "340+", "label": "Students enrolled in Quran & Tajweed circles" },
+      "languages": { "value": "1,000", "label": "Friday worshippers across 3 levels & courtyard" },
+      "years": { "value": "150", "label": "Average daily congregational worshippers" },
+      "programs": { "value": "2,000+", "label": "Free Ramadan iftar meals served each year" }
+    },
+    "timeline": {
+      "title": "Timeline",
+      "y2014": { "year": "August 18, 2014", "text": "Official founding by İsmail Karavancı under registration number 34-206-146." },
+      "y2017": { "year": "January 1, 2020", "text": "Official opening of Hamza Mosque in Ziya Gökalp, Başakşehir." },
+      "y2021": { "year": "2026", "text": "Library expansion and additional prayer space to accommodate growing numbers." },
+      "y2026": { "year": "Today", "text": "A thriving mosque, a Quran school for 340+ students, and a translated scholarly platform followed by hundreds of thousands worldwide." }
+    },
+    "leadership": {
+      "title": "Leadership & Legal Entity",
+      "imam": "Imam — Sheikh Ali Sağ: Leads the five daily prayers and Friday sermon, oversees all religious education and services, and offers guidance to the congregation.",
+      "founder": "Founder — İsmail Karavancı: Founder of the Hamza Mosque Association in 2014 alongside the residents of Ziya Gökalp."
+    },
+    "legal": {
+      "title": "Official Legal Entity Card",
+      "name": "HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ",
+      "regNumber": "Registration No (Kütük No)",
+      "address": "Ziya Gökalp, Karacaoğlan Sk No:12, 34100 Başakşehir/İstanbul"
+    }
+  },
+  "contact": {
+    "metaTitle": "Visit & Contact | Hamza Mosque",
+    "metaDescription": "Come visit us.. Our doors are open from Fajr to Isha in Başakşehir, Istanbul.",
+    "title": "Come visit us.. Our doors are open from Fajr to Isha",
+    "address": "Ziya Gökalp, Karacaoğlan Sk No:12, 34100 Başakşehir/İstanbul",
+    "directContactTitle": "Quick Contact",
+    "accessibilityTitle": "Visitor Guidance",
+    "accessibilityParking": "Parking is available for worshippers and visitors.",
+    "accessibilityElevator": "The building is equipped with an elevator serving all three floors (accessible for seniors and people with disabilities).",
+    "accessibilityWomenHall": "A dedicated, fully equipped women's prayer hall is open for all prayers and classes."
+  },
+  "links": {
+    "metaTitle": "Official Links | Hamza Mosque & Foundation",
+    "metaDescription": "Başakşehir, Istanbul — Prayer, Quran, and translated lessons.",
+    "brand": "Hamza Mosque & Foundation",
+    "tagline": "Başakşehir, Istanbul — Prayer, Quran, and translated lessons",
+    "prayerTimes": "Weekly Class Schedule & Today's Prayer Times",
+    "programs": "Weekly Class Schedule",
+    "services": "Mosque & Community Services",
+    "quranCircles": "Register for Quran Circles",
+    "about": "About the Foundation",
+    "legalFooter": "HZ HAMZA CAMİİ DERNEĞİ • Registration No: 34-206-146"
+  },
+  "privacy": {
+    "metaTitle": "Privacy Policy & KVKK Disclosure | Hamza Mosque",
+    "metaDescription": "Personal data protection disclosure under Turkish Law No. 6698 (KVKK).",
+    "title": "Privacy Policy & KVKK Disclosure",
+    "subtitle": "Official disclosure notice under Turkish Personal Data Protection Law No. 6698 (KVKK).",
+    "sections": {
+      "controller": {
+        "title": "Data Controller",
+        "body": "Your personal data is processed by HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ (Registration No: 34-206-146)."
+      },
+      "collectedData": {
+        "title": "Data We Collect",
+        "body": "When you submit the contact form, we only collect your full name, contact information (phone or email), request category, and message content."
+      },
+      "purpose": {
+        "title": "Purpose of Processing",
+        "body": "Your information is used strictly to respond to your inquiry or coordinate program registration and is never sold or shared for marketing."
+      },
+      "minors": {
+        "title": "Minors' Data",
+        "body": "Registrations for children and youth must be submitted with parental or guardian consent."
+      },
+      "rights": {
+        "title": "Your Rights & Permanent Deletion",
+        "body": "You may contact the foundation administration at any time to access, update, or permanently delete your personal data."
+      }
+    },
+    "contactLabel": "For privacy requests"
+  },
+  "errors": {
+    "generic": "An unexpected error occurred. Please try again."
+  },
+  "media": {
+    "logoAlt": "Hamza Mosque & Foundation logo",
+    "heroMosqueAlt": "Exterior view of Hamza Mosque in Başakşehir, Istanbul",
+    "interiorMinistrySealAlt": "Turkish Ministry of Interior seal",
+    "civilSocietyLogoAlt": "Directorate General of Relations with Civil Society logo"
+  },
+  "gallery": {
+    "title": "The Mosque in Its Architecture",
+    "subtitle": "Showing the mosque is easier than describing it; these photos were taken during ordinary weeks at Hamza Mosque:",
+    "youthCircles": {
+      "title": "Youth & Junior Circles",
+      "caption": "The hall divides into small circles, each with its own teacher so every student recites directly.",
+      "alt": "Youth Quran study circles at Hamza Mosque"
+    },
+    "quranDay": {
+      "title": "Quran Day (November 22, 2025)",
+      "caption": "Over a hundred students registered to recite what they had memorized from the Quran.",
+      "alt": "Quran Day banner at Hamza Mosque"
+    },
+    "taraweeh": {
+      "title": "Ramadan Tarawih",
+      "caption": "Two Tarawih congregations every night, completing the Quran twice before the month ends.",
+      "alt": "Tarawih prayer rows at Hamza Mosque"
+    },
+    "volunteersTea": {
+      "title": "Tea with Volunteers",
+      "caption": "Volunteers serve tea after evening classes so people stay, talk, and connect.",
+      "alt": "Volunteers serving tea after evening lessons at Hamza Mosque"
+    },
+    "terrace": {
+      "title": "Upper Terrace",
+      "caption": "Opened when the main hall fills up for Friday prayers, Eid, and the last ten nights.",
+      "alt": "Upper terrace view of Hamza Mosque"
+    },
+    "officialPlaque": {
+      "title": "Official Plaque",
+      "caption": "The Başakşehir Mufti Office sign on the north wall above the 2020 foundation plaque.",
+      "alt": "Official plaque at Hamza Mosque, Başakşehir"
+    }
+  }
+}
