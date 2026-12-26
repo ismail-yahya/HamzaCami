@@ -6,7 +6,7 @@ import { NotFoundError } from '@/lib/errors';
 import type { LocalizedString } from '@/services/domain/locale-fallback';
 
 /** Timing mode for a weekly lecture series. */
-export type SeriesTimingMode = 'AfterMaghrib' | 'FixedTime';
+export type SeriesTimingMode = 'AfterMaghrib' | 'AfterIsha' | 'FixedTime';
 /** Visibility status for a weekly lecture series. */
 export type SeriesStatus = 'Active' | 'Paused' | 'Hidden';
 

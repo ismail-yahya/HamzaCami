@@ -1,5 +1,6 @@
 import { runMigrationsAndSeed } from '@/db/migrate';
 import * as eventsRepo from '@/db/repositories/events-repo';
+import * as scholarsRepo from '@/db/repositories/scholars-repo';
 import * as seriesRepo from '@/db/repositories/series-repo';
 
 /**
@@ -175,6 +176,57 @@ function main(): void {
       startsAtEpoch: pastMs,
       isPublished: true,
     });
+  }
+
+  const existingScholars = scholarsRepo.findAll();
+  if (existingScholars.length === 0) {
+    const initialScholars: scholarsRepo.CreateGuestScholarInput[] = [
+      {
+        name: {
+          ar: 'د. عصام البشير',
+          tr: 'Dr. İsam el-Beşir',
+          en: 'Dr. Issam al-Bashir',
+        },
+        displayOrder: 1,
+      },
+      {
+        name: {
+          ar: 'الشيخ نبيل العوضي',
+          tr: 'Şeyh Nebil el-Avadi',
+          en: 'Sheikh Nabil al-Awadi',
+        },
+        displayOrder: 2,
+      },
+      {
+        name: {
+          ar: 'د. محمد العوضي',
+          tr: 'Dr. Muhammed el-Avadi',
+          en: 'Dr. Muhammad al-Awadi',
+        },
+        displayOrder: 3,
+      },
+      {
+        name: {
+          ar: 'د. عبد الوهاب الطريري',
+          tr: 'Dr. Abdulvehhab et-Turayri',
+          en: 'Dr. Abdulwahhab al-Turayri',
+        },
+        image: '/images/turayri.webp',
+        displayOrder: 4,
+      },
+      {
+        name: {
+          ar: 'يوسف إستس',
+          tr: 'Yusuf Estes',
+          en: 'Yusuf Estes',
+        },
+        displayOrder: 5,
+      },
+    ];
+
+    for (const scholar of initialScholars) {
+      scholarsRepo.create(scholar);
+    }
   }
 
   process.stdout.write('Development seed completed.\n');

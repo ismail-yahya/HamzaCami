@@ -153,6 +153,7 @@ export function SeriesManager({
               className="mt-1 w-full rounded-md border border-border-subtle bg-white px-3 py-2 text-sm"
             >
               <option value="AfterMaghrib">After Maghrib</option>
+              <option value="AfterIsha">After Isha</option>
               <option value="FixedTime">Fixed Time</option>
             </select>
           </div>

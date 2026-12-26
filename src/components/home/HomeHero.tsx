@@ -1,192 +1,142 @@
-import { ArrowRight, BookOpen, Calendar, MapPin } from 'lucide-react';
-import { HeroBackdrop } from '@/components/home/HeroBackdrop';
-import { MihrabFrame, OrnamentHalo } from '@/components/ui/ornaments';
+import { ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { HeroAmbientBackdrop } from '@/components/home/HeroAmbientBackdrop';
+import {
+  GeometricBorderBand,
+  GeometricPatternBg,
+  OrnamentHalo,
+  RosetteMedallion,
+} from '@/components/ui/ornaments';
 import { Link } from '@/i18n/navigation';
 
 interface HomeHeroProps {
   badge: string;
-  titleLine1: string;
-  titleLine2: string;
+  title: string;
   subtitle: string;
   primaryCta: string;
   secondaryCta: string;
-  mosqueAlt: string;
-  pillLive: string;
-  pillFree: string;
-  proof: {
-    followersValue: string;
-    followersLabel: string;
-    studentsValue: string;
-    studentsLabel: string;
-    fridayValue: string;
-    fridayLabel: string;
-  };
+  mosqueImageAlt: string;
 }
 
 /**
- * Daylight editorial Hero adapted from owais.media's HeroSection:
- * oversized two-tone typography, social proof strip, outlined backdrop type,
- * rotating OrnamentHalo, and an Ottoman MihrabFrame showcasing Hamza Mosque.
+ * Editorial split-grid Hero featuring a concentric circular mosque medallion
+ * nested directly inside the rotating `OrnamentHalo`, sized so the header of
+ * the prayer schedule peeks cleanly above the fold.
  */
 export function HomeHero({
   badge,
-  titleLine1,
-  titleLine2,
+  title,
   subtitle,
   primaryCta,
   secondaryCta,
-  mosqueAlt,
-  pillLive,
-  pillFree,
-  proof,
+  mosqueImageAlt,
 }: HomeHeroProps) {
   return (
     <section
       id="hero"
-      className="relative -mt-20 flex min-h-[86vh] w-full items-center overflow-hidden border-b border-border-subtle/70 bg-surface pt-28 pb-16 lg:-mt-24 lg:min-h-[92vh] lg:pt-32"
+      className="relative -mt-20 flex min-h-[75vh] w-full items-center overflow-hidden bg-surface pt-28 pb-14 lg:-mt-24 lg:min-h-[78vh] lg:pt-32 lg:pb-16"
     >
-      <HeroBackdrop />
-
-      {/* Architectural Hairlines */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 end-0 z-10 hidden h-px w-1/3 bg-border-subtle sm:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-1/4 start-0 z-10 hidden h-px w-1/4 bg-gold-500/35 sm:block"
+      {/* Ambient Grid & Glow Layer */}
+      <HeroAmbientBackdrop />
+      <GeometricPatternBg
+        pattern="octagram"
+        opacity={0.04}
+        fade="radial"
+        className="text-gold-600"
       />
 
-      <div className="relative z-20 mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Start Column: Oversized Editorial Copy & CTA */}
-          <div className="order-1 space-y-6 text-start lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 text-xs font-bold text-navy-950 sm:text-sm">
-              <MapPin
-                className="h-4 w-4 shrink-0 text-gold-600"
-                aria-hidden="true"
-              />
+      {/* Watermark Rosette */}
+      <RosetteMedallion
+        variant="shamsa-16"
+        size={280}
+        animate="spin"
+        className="pointer-events-none absolute -bottom-24 -start-24 hidden text-gold-500/10 lg:block"
+      />
+
+      {/* Main Split-Grid Layout */}
+      <div className="relative z-20 mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* START COLUMN: Editorial Typography & Pill CTAs */}
+          <div className="order-1 space-y-5 text-start lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-white/90 px-4 py-1.5 text-xs font-bold text-navy-950 shadow-xs sm:text-sm">
+              <MapPin className="h-4 w-4 text-gold-600" aria-hidden="true" />
               <span>{badge}</span>
             </div>
 
-            <h1 className="text-[clamp(2.6rem,5.5vw,5rem)] font-black leading-[1.08] tracking-tight text-navy-950">
-              {titleLine1}
-              <br />
-              <span className="text-gold-600">{titleLine2}</span>
+            <h1 className="text-[clamp(2.4rem,4.6vw,4rem)] leading-[1.12] font-black tracking-tight text-navy-950">
+              {title}
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed font-normal text-navy-950/75 sm:text-xl">
+            <p className="max-w-xl text-base leading-[1.8] font-normal text-navy-950/75 sm:text-lg">
               {subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <Link
                 href="/programs"
-                className="group inline-flex min-h-13 items-center gap-3 rounded-xl bg-navy-950 px-7 py-3.5 text-base font-bold text-white shadow-md transition-all duration-300 hover:bg-navy-800"
+                className="group inline-flex min-h-12 items-center gap-2.5 rounded-full bg-navy-950 px-7 py-3.5 text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-800 hover:shadow-lg sm:text-base"
               >
-                <Calendar className="h-5 w-5 text-gold-400" aria-hidden="true" />
+                <Calendar
+                  className="h-4 w-4 text-gold-400 sm:h-5 sm:w-5"
+                  aria-hidden="true"
+                />
                 <span>{primaryCta}</span>
                 <ArrowRight
-                  className="h-5 w-5 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1 sm:h-5 sm:w-5 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                   aria-hidden="true"
                 />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-13 items-center gap-2.5 rounded-xl border-2 border-navy-950 px-7 py-3.5 text-base font-bold text-navy-950 transition-all duration-300 hover:bg-navy-950 hover:text-white"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-navy-950 bg-white/70 px-7 py-3.5 text-sm font-bold text-navy-950 transition-all duration-300 hover:bg-navy-950 hover:text-white sm:text-base"
               >
-                <MapPin className="h-5 w-5" aria-hidden="true" />
+                <MapPin className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                 <span>{secondaryCta}</span>
               </Link>
             </div>
-
-            {/* Minimal Social Proof Bar */}
-            <div className="flex flex-wrap items-center gap-5 border-t border-border-subtle pt-6 text-xs font-bold text-navy-950/70 sm:gap-6 sm:text-sm">
-              <div className="flex items-center gap-2">
-                <bdi className="text-sm font-black text-gold-600 sm:text-base">
-                  {proof.followersValue}
-                </bdi>
-                <span>{proof.followersLabel}</span>
-              </div>
-              <div className="h-3.5 w-px bg-border-subtle" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                <bdi className="text-sm font-black text-gold-600 sm:text-base">
-                  {proof.studentsValue}
-                </bdi>
-                <span>{proof.studentsLabel}</span>
-              </div>
-              <div className="h-3.5 w-px bg-border-subtle" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                <bdi className="text-sm font-black text-gold-600 sm:text-base">
-                  {proof.fridayValue}
-                </bdi>
-                <span>{proof.fridayLabel}</span>
-              </div>
-            </div>
           </div>
 
-          {/* End Column: Outlined Backdrop Type + OrnamentHalo + MihrabFrame */}
-          <div className="relative order-2 flex items-center justify-center lg:col-span-5">
-            <div className="relative flex aspect-[4/5] w-full max-w-md items-center justify-center">
-              {/* Outlined Architectural Backdrop Text */}
+          {/* END COLUMN: Concentric Circular Mosque Medallion */}
+          <div className="order-2 flex items-center justify-center lg:col-span-6">
+            <div className="relative flex h-[320px] w-[320px] items-center justify-center sm:h-[420px] sm:w-[420px]">
+              {/* Soft Radial Gold Aura */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-2 left-1/2 z-0 w-full -translate-x-1/2 select-none text-center"
-              >
-                <span className="block text-6xl font-black leading-none tracking-widest text-transparent uppercase [-webkit-text-stroke:1.5px_rgba(10,22,40,0.12)] sm:text-7xl">
-                  HAMZA
-                </span>
-                <span className="-mt-1 block text-4xl font-black tracking-wider text-transparent uppercase [-webkit-text-stroke:1.2px_rgba(176,133,42,0.24)] sm:text-5xl">
-                  CAMİİ
-                </span>
-              </div>
+                className="animate-ornament-pulse pointer-events-none absolute h-[280px] w-[280px] rounded-full bg-gold-500/15 blur-2xl sm:h-[360px] sm:w-[360px]"
+              />
 
-              {/* Rotating Islamic Geometric Halo */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
-              >
-                <div className="h-[19rem] w-[19rem] rounded-full border border-dashed border-gold-500/25 sm:h-[23rem] sm:w-[23rem]" />
-                <div className="absolute">
-                  <OrnamentHalo size={340} className="text-gold-500/45" />
-                </div>
-              </div>
-
-              {/* Mosque Photo inside Ottoman Mihrab Frame */}
-              <MihrabFrame
-                variant="ottoman"
-                className="relative z-10 aspect-[4/5] w-[82%] drop-shadow-2xl"
-                accentClassName="text-gold-500"
-              >
-                <img
-                  src="/images/hero-mosque.webp"
-                  alt={mosqueAlt}
-                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
-                />
-              </MihrabFrame>
-
-              {/* Floating Overlay Pill Badges */}
-              <div className="absolute -bottom-2 z-20 flex w-full flex-wrap items-center justify-center gap-2.5 px-2">
-                <div className="flex items-center gap-2 rounded-full border border-gold-500/30 bg-navy-950 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-md sm:text-sm">
-                  <span
-                    className="h-2 w-2 rounded-full bg-gold-400 motion-safe:animate-pulse"
-                    aria-hidden="true"
-                  />
-                  <span>{pillLive}</span>
-                </div>
-
-                <div className="flex items-center gap-2 rounded-full border border-border-subtle bg-white/95 px-4 py-2 text-xs font-bold text-navy-950 shadow-md backdrop-blur-md transition-colors hover:border-gold-500 sm:text-sm">
-                  <BookOpen
-                    className="h-3.5 w-3.5 text-gold-600"
-                    aria-hidden="true"
-                  />
-                  <span>{pillFree}</span>
-                </div>
+              {/* Concentric Rotating Geometric Halo + Circular Medallion */}
+              <div className="scale-[0.76] sm:scale-100">
+                <OrnamentHalo
+                  size={420}
+                  innerScale={0.88}
+                  className="text-gold-500/65"
+                >
+                  <div className="h-[272px] w-[272px] rounded-full bg-white p-2 shadow-[0_24px_60px_-15px_rgba(10,22,40,0.28)] ring-1 ring-gold-500/60">
+                    <div className="relative h-full w-full overflow-hidden rounded-full ring-1 ring-navy-950/10">
+                      <img
+                        src="/images/hero-mosque.webp"
+                        alt={mosqueImageAlt}
+                        className="h-full w-full scale-110 object-cover object-[52%_32%] transition-transform duration-700 hover:scale-[1.14]"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-full bg-gradient-to-b from-navy-950/12 via-transparent to-navy-950/30"
+                      />
+                    </div>
+                  </div>
+                </OrnamentHalo>
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Bottom Edge Decorative Frieze */}
+      <GeometricBorderBand
+        variant="diamonds"
+        height={8}
+        className="absolute inset-x-0 bottom-0 z-10 text-gold-500/25"
+      />
     </section>
   );
 }

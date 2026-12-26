@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { href: '/admin', label: 'Overview' },
   { href: '/admin/events', label: 'Events' },
   { href: '/admin/series', label: 'Series' },
+  { href: '/admin/scholars', label: 'Scholars' },
   { href: '/admin/settings', label: 'Settings' },
   { href: '/admin/submissions', label: 'Submissions' },
 ] as const;
@@ -35,10 +36,10 @@ export function AdminNav() {
   }
 
   return (
-    <header className="border-b border-white/10 bg-navy-950 text-white">
+    <header className="bg-navy-950 border-b border-white/10 text-white">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="me-3 text-sm font-semibold text-gold-400">
+          <span className="text-gold-400 me-3 text-sm font-semibold">
             Hamza Admin
           </span>
           {NAV_ITEMS.map((item) => {

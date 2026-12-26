@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import * as eventsRepo from '@/db/repositories/events-repo';
+import * as scholarsRepo from '@/db/repositories/scholars-repo';
 import * as seriesRepo from '@/db/repositories/series-repo';
 import * as submissionsRepo from '@/db/repositories/submissions-repo';
 import { isAdminAuthenticated } from '@/services/auth/admin-auth';
@@ -17,11 +18,13 @@ export default async function AdminOverviewPage() {
 
   let upcomingCount = 0;
   let seriesCount = 0;
+  let scholarsCount = 0;
   let newSubmissionsCount = 0;
 
   try {
     upcomingCount = eventsRepo.findUpcomingPublished().length;
     seriesCount = seriesRepo.findPublicVisible().length;
+    scholarsCount = scholarsRepo.findAll().length;
     newSubmissionsCount = submissionsRepo.findFiltered({
       status: 'New',
     }).length;
@@ -41,6 +44,11 @@ export default async function AdminOverviewPage() {
       count: seriesCount,
     },
     {
+      href: '/admin/scholars',
+      label: 'Guest Scholars',
+      count: scholarsCount,
+    },
+    {
       href: '/admin/submissions',
       label: 'New Submissions',
       count: newSubmissionsCount,
@@ -54,16 +62,16 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-navy-950">Dashboard Overview</h1>
+      <h1 className="text-navy-950 text-2xl font-bold">Dashboard Overview</h1>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
           <Link
             key={card.href}
             href={card.href}
-            className="rounded-xl border border-border-subtle bg-white p-5 transition hover:border-gold-500"
+            className="border-border-subtle hover:border-gold-500 rounded-xl border bg-white p-5 transition"
           >
-            <p className="text-sm font-medium text-navy-800/75">{card.label}</p>
-            <p className="mt-2 text-3xl font-bold text-navy-950">
+            <p className="text-navy-800/75 text-sm font-medium">{card.label}</p>
+            <p className="text-navy-950 mt-2 text-3xl font-bold">
               {card.count}
             </p>
           </Link>

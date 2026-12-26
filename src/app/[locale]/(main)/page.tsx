@@ -25,6 +25,7 @@ import {
   StarBadge,
 } from '@/components/ui/ornaments';
 import * as eventsRepo from '@/db/repositories/events-repo';
+import * as scholarsRepo from '@/db/repositories/scholars-repo';
 import * as seriesRepo from '@/db/repositories/series-repo';
 import { getSettings } from '@/db/repositories/settings-repo';
 import { Link } from '@/i18n/navigation';
@@ -55,7 +56,8 @@ function safeLoadDbData() {
     const upcomingEvents = eventsRepo.findUpcomingPublished();
     const nearestEvent = selectNearestUpcomingEvent(upcomingEvents);
     const visibleSeries = seriesRepo.findPublicVisible();
-    return { settings, nearestEvent, visibleSeries };
+    const guestScholars = scholarsRepo.findAll();
+    return { settings, nearestEvent, visibleSeries, guestScholars };
   } catch {
     return {
       settings: {
@@ -74,6 +76,7 @@ function safeLoadDbData() {
       },
       nearestEvent: null,
       visibleSeries: [],
+      guestScholars: [],
     };
   }
 }
@@ -100,7 +103,8 @@ export default async function HomePage({
     getTodayPrayerSchedule(),
     getRecentVideos(),
   ]);
-  const { settings, nearestEvent, visibleSeries } = safeLoadDbData();
+  const { settings, nearestEvent, visibleSeries, guestScholars } =
+    safeLoadDbData();
 
   const snapshotCards = [
     {
@@ -151,239 +155,240 @@ export default async function HomePage({
 
   return (
     <>
-      {/* 1. Daylight Editorial Hero (adapted from owais.media) */}
+      {/* 1. Editorial Split-Grid Hero */}
       <HomeHero
         badge={t('heroBadge')}
-        titleLine1={t('heroTitleLine1')}
-        titleLine2={t('heroTitleLine2')}
+        title={t('heroTitle')}
         subtitle={t('heroSubtitle')}
         primaryCta={t('heroPrimaryCta')}
         secondaryCta={t('heroSecondaryCta')}
-        mosqueAlt={m('heroMosqueAlt')}
-        pillLive={t('heroPillLive')}
-        pillFree={t('heroPillFree')}
-        proof={{
-          followersValue: t('heroProof.followersValue'),
-          followersLabel: t('heroProof.followersLabel'),
-          studentsValue: t('heroProof.studentsValue'),
-          studentsLabel: t('heroProof.studentsLabel'),
-          fridayValue: t('heroProof.fridayValue'),
-          fridayLabel: t('heroProof.fridayLabel'),
-        }}
+        mosqueImageAlt={m('heroMosqueAlt')}
       />
 
-      <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-6xl space-y-12 px-4 pt-6 pb-12 sm:px-6">
+        {/* 2. Daily Prayer & Iqama Schedule */}
+        {prayerSnapshot && (
+          <PrayerTimesCard
+            locale={locale}
+            gregorianDate={prayerSnapshot.gregorianDate}
+            hijriDate={
+              locale === 'ar'
+                ? prayerSnapshot.hijriDateAr
+                : prayerSnapshot.hijriDateEn
+            }
+            prayers={buildDailyPrayerSummary(
+              prayerSnapshot.adhanTimes,
+              settings,
+            )}
+            isStale={prayerSnapshot.isStale}
+          />
+        )}
 
-      {/* 2. Daily Prayer & Iqama Schedule */}
-      {prayerSnapshot && (
-        <PrayerTimesCard
+        {/* 3. Conditional Upcoming Guest Event */}
+        {nearestEvent && (
+          <UpcomingEventCard event={nearestEvent} locale={locale} />
+        )}
+
+        {/* 4. Weekly Lecture Schedule */}
+        <WeeklyScheduleSummary
+          series={visibleSeries}
           locale={locale}
-          gregorianDate={prayerSnapshot.gregorianDate}
-          hijriDate={
-            locale === 'ar'
-              ? prayerSnapshot.hijriDateAr
-              : prayerSnapshot.hijriDateEn
+          maghribAdhan={prayerSnapshot?.adhanTimes.maghrib ?? null}
+          maghribOffset={settings.maghribIqamaOffset}
+          ishaAdhan={prayerSnapshot?.adhanTimes.isha ?? null}
+          ishaOffset={settings.ishaIqamaOffset}
+        />
+
+        <OrnamentDivider motif="rub-el-hizb" className="text-gold-500/50" />
+
+        {/* 5. Recent Lectures & Guest Scholars */}
+        <RecentLecturesStrip
+          items={recentVideos.items}
+          locale={locale}
+          scholars={guestScholars}
+          youtubeChannelUrl={
+            settings.socialLinks.youtube || 'https://www.youtube.com/@hamzacami'
           }
-          prayers={buildDailyPrayerSummary(
-            prayerSnapshot.adhanTimes,
-            settings,
-          )}
-          isStale={prayerSnapshot.isStale}
-        />
-      )}
-
-      {/* 3. Conditional Upcoming Guest Event */}
-      {nearestEvent && (
-        <UpcomingEventCard event={nearestEvent} locale={locale} />
-      )}
-
-      {/* 4. Weekly Lecture Schedule */}
-      <WeeklyScheduleSummary
-        series={visibleSeries}
-        locale={locale}
-        maghribAdhan={prayerSnapshot?.adhanTimes.maghrib ?? null}
-        maghribOffset={settings.maghribIqamaOffset}
-      />
-
-      <OrnamentDivider motif="rub-el-hizb" className="text-gold-500/50" />
-
-      {/* 5. Recent Lectures & Guest Scholars */}
-      <RecentLecturesStrip items={recentVideos.items} locale={locale} />
-
-      {/* 6. Community Snapshot (3 Editorial Cards) */}
-      <section className="space-y-6 text-start">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-semibold text-navy-950">
-            {t('snapshotTitle')}
-          </h2>
-          <Link
-            href="/services"
-            className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-600 hover:underline"
-          >
-            {t('snapshotCta')}
-          </Link>
-        </div>
-        <div className="grid gap-6 md:grid-cols-3">
-          {snapshotCards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.img}
-                className="group overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xs transition hover:-translate-y-1 hover:border-gold-500/50 hover:shadow-md"
-              >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={card.img}
-                    alt={card.alt}
-                    className="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="relative p-5 pt-7">
-                  <div className="absolute -top-5 start-5">
-                    <StarBadge
-                      size={44}
-                      variant="filled"
-                      className="text-navy-950 drop-shadow-sm"
-                      contentClassName="text-gold-400"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </StarBadge>
-                  </div>
-                  <h3 className="text-base font-semibold text-navy-950">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-navy-950/75">
-                    {card.body}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 7. Digital Impact Bento */}
-      <section className="relative overflow-hidden rounded-3xl border border-gold-500/20 bg-navy-950 p-6 text-start text-white shadow-lg sm:p-10">
-        <GeometricPatternBg
-          pattern="girih-hex"
-          opacity={0.05}
-          fade="radial"
-          className="text-gold-400"
-        />
-        <RosetteMedallion
-          variant="shamsa-12"
-          size={240}
-          className="pointer-events-none absolute -end-16 -bottom-16 hidden text-gold-400/10 md:block"
         />
 
-        <div className="relative z-10">
-          <h2 className="text-2xl font-semibold sm:text-3xl">
-            {t('impactTitle')}
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
-            {t('impactSubtitle')}
-          </p>
-
-          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {impactCards.map((stat) => {
-              const Icon = stat.icon;
+        {/* 6. Community Snapshot (3 Editorial Cards) */}
+        <section className="space-y-6 text-start">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-navy-950 text-2xl font-semibold">
+              {t('snapshotTitle')}
+            </h2>
+            <Link
+              href="/services"
+              className="text-gold-600 inline-flex min-h-11 items-center text-sm font-semibold hover:underline"
+            >
+              {t('snapshotCta')}
+            </Link>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {snapshotCards.map((card) => {
+              const Icon = card.icon;
               return (
                 <div
-                  key={stat.value}
-                  className="rounded-2xl border border-white/10 bg-navy-900/75 p-5 transition hover:border-gold-400/50"
+                  key={card.img}
+                  className="group border-border-subtle hover:border-gold-500/50 overflow-hidden rounded-2xl border bg-white shadow-xs transition hover:-translate-y-1 hover:shadow-md"
                 >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gold-500/15 text-gold-400">
-                    <Icon className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <p className="mt-3 text-3xl font-bold text-gold-400 tabular-nums">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-white/75">
-                    {stat.label}
-                  </p>
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={card.img}
+                      alt={card.alt}
+                      className="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="relative p-5 pt-7">
+                    <div className="absolute start-5 -top-5">
+                      <StarBadge
+                        size={44}
+                        variant="filled"
+                        className="text-navy-950 drop-shadow-sm"
+                        contentClassName="text-gold-400"
+                      >
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </StarBadge>
+                    </div>
+                    <h3 className="text-navy-950 text-base font-semibold">
+                      {card.title}
+                    </h3>
+                    <p className="text-navy-950/75 mt-2 text-sm leading-relaxed">
+                      {card.body}
+                    </p>
+                  </div>
                 </div>
               );
             })}
           </div>
+        </section>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href={
-                settings.whatsappUrl ||
-                'https://whatsapp.com/channel/0029Vb5tjsDGU3BM5IBOYG3C'
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-gold-500 px-5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              <span>{t('impactWhatsappCta')}</span>
-            </a>
-            {[
-              {
-                label: 'YouTube',
-                href:
-                  settings.socialLinks.youtube ||
-                  'https://www.youtube.com/@hamzacami',
-              },
-              {
-                label: 'Instagram',
-                href:
-                  settings.socialLinks.instagram ||
-                  'https://www.instagram.com/hamza.cami',
-              },
-              {
-                label: 'Facebook',
-                href:
-                  settings.socialLinks.facebook ||
-                  'https://www.facebook.com/profile.php?id=61556220252886',
-              },
-              {
-                label: 'TikTok',
-                href:
-                  settings.socialLinks.tiktok ||
-                  'https://www.tiktok.com/@hamza.cami',
-              },
-              {
-                label: 'Telegram',
-                href: settings.socialLinks.telegram || 'https://t.me/HamzaCami',
-              },
-            ].map((social) => (
+        {/* 7. Digital Impact Bento */}
+        <section className="border-gold-500/20 bg-navy-950 relative overflow-hidden rounded-3xl border p-6 text-start text-white shadow-lg sm:p-10">
+          <GeometricPatternBg
+            pattern="girih-hex"
+            opacity={0.05}
+            fade="radial"
+            className="text-gold-400"
+          />
+          <RosetteMedallion
+            variant="shamsa-12"
+            size={240}
+            className="text-gold-400/10 pointer-events-none absolute -end-16 -bottom-16 hidden md:block"
+          />
+
+          <div className="relative z-10">
+            <h2 className="text-2xl font-semibold sm:text-3xl">
+              {t('impactTitle')}
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+              {t('impactSubtitle')}
+            </p>
+
+            <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {impactCards.map((stat) => {
+                const Icon = stat.icon;
+                return (
+                  <div
+                    key={stat.value}
+                    className="bg-navy-900/75 hover:border-gold-400/50 rounded-2xl border border-white/10 p-5 transition"
+                  >
+                    <span className="bg-gold-500/15 text-gold-400 inline-flex h-9 w-9 items-center justify-center rounded-lg">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <p className="text-gold-400 mt-3 text-3xl font-bold tabular-nums">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-white/75">
+                      {stat.label}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
-                key={social.label}
-                href={social.href}
+                href={
+                  settings.whatsappUrl ||
+                  'https://whatsapp.com/channel/0029Vb5tjsDGU3BM5IBOYG3C'
+                }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/25 px-3.5 text-xs font-medium text-white transition hover:border-gold-400 hover:text-gold-400"
+                className="bg-gold-500 text-navy-950 hover:bg-gold-400 inline-flex min-h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold transition"
               >
-                <span>{social.label}</span>
-                <ExternalLink className="h-3.5 w-3.5 opacity-75" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{t('impactWhatsappCta')}</span>
               </a>
-            ))}
+              {[
+                {
+                  label: 'YouTube',
+                  href:
+                    settings.socialLinks.youtube ||
+                    'https://www.youtube.com/@hamzacami',
+                },
+                {
+                  label: 'Instagram',
+                  href:
+                    settings.socialLinks.instagram ||
+                    'https://www.instagram.com/hamza.cami',
+                },
+                {
+                  label: 'Facebook',
+                  href:
+                    settings.socialLinks.facebook ||
+                    'https://www.facebook.com/profile.php?id=61556220252886',
+                },
+                {
+                  label: 'TikTok',
+                  href:
+                    settings.socialLinks.tiktok ||
+                    'https://www.tiktok.com/@hamza.cami',
+                },
+                {
+                  label: 'Telegram',
+                  href:
+                    settings.socialLinks.telegram || 'https://t.me/HamzaCami',
+                },
+              ].map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:border-gold-400 hover:text-gold-400 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-white/25 px-3.5 text-xs font-medium text-white transition"
+                >
+                  <span>{social.label}</span>
+                  <ExternalLink
+                    className="h-3.5 w-3.5 opacity-75"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* 8. Legal Verification Strip */}
-      <section className="relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl border border-gold-500/35 bg-gold-100/60 px-6 py-5 text-start text-sm text-navy-950">
-        <CornerFiligree
-          corners="diagonal"
-          size={24}
-          className="text-gold-500/45"
-        />
-        <div className="relative z-10 flex items-center gap-3.5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-950 text-gold-400">
-            <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <p className="max-w-3xl leading-relaxed">{t('legalStrip')}</p>
-        </div>
-        <Link
-          href="/about"
-          className="relative z-10 inline-flex min-h-11 shrink-0 items-center font-semibold text-navy-950 underline decoration-gold-600 underline-offset-4 transition hover:text-gold-600"
-        >
-          {t('legalStripCta')}
-        </Link>
-      </section>
+        {/* 8. Legal Verification Strip */}
+        <section className="border-gold-500/35 bg-gold-100/60 text-navy-950 relative flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl border px-6 py-5 text-start text-sm">
+          <CornerFiligree
+            corners="diagonal"
+            size={24}
+            className="text-gold-500/45"
+          />
+          <div className="relative z-10 flex items-center gap-3.5">
+            <span className="bg-navy-950 text-gold-400 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <p className="max-w-3xl leading-relaxed">{t('legalStrip')}</p>
+          </div>
+          <Link
+            href="/about"
+            className="text-navy-950 decoration-gold-600 hover:text-gold-600 relative z-10 inline-flex min-h-11 shrink-0 items-center font-semibold underline underline-offset-4 transition"
+          >
+            {t('legalStripCta')}
+          </Link>
+        </section>
       </div>
     </>
   );

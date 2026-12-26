@@ -1,48 +1,40 @@
 'use client';
 
+import {
+  Award,
+  BookOpenCheck,
+  CheckCircle2,
+  HeartHandshake,
+  MessageSquare,
+  Send,
+  ShieldCheck,
+  Users,
+} from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useState, type FormEvent } from 'react';
+import {
+  CornerFiligree,
+  GeometricPatternBg,
+  OrnamentHalo,
+  StarBadge,
+} from '@/components/ui/ornaments';
 import { Link } from '@/i18n/navigation';
+import { cn } from '@/lib/utils';
 import type { SupportedLocale } from '@/services/domain/locale-fallback';
 
 const CATEGORIES = [
-  'QuranCircles',
-  'Ijazah',
-  'LifeEvents',
-  'Volunteering',
-  'GeneralInquiry',
+  { key: 'QuranCircles', icon: BookOpenCheck },
+  { key: 'Ijazah', icon: Award },
+  { key: 'LifeEvents', icon: HeartHandshake },
+  { key: 'Volunteering', icon: Users },
+  { key: 'GeneralInquiry', icon: MessageSquare },
 ] as const;
 
-export type RequestCategory = (typeof CATEGORIES)[number];
-
-const CATEGORY_LABELS: Record<
-  SupportedLocale,
-  Record<RequestCategory, string>
-> = {
-  ar: {
-    QuranCircles: 'حلقات القرآن الكريم',
-    Ijazah: 'برنامج الإجازة القرآنية',
-    LifeEvents: 'مناسبات الحياة والإرشاد',
-    Volunteering: 'التطوع معنا',
-    GeneralInquiry: 'استفسار عام',
-  },
-  tr: {
-    QuranCircles: "Kur'an Halkaları",
-    Ijazah: 'İcazet Programı',
-    LifeEvents: 'Özel Günler ve Danışmanlık',
-    Volunteering: 'Gönüllülük',
-    GeneralInquiry: 'Genel Soru',
-  },
-  en: {
-    QuranCircles: 'Quran Circles',
-    Ijazah: 'Quran Ijazah Program',
-    LifeEvents: 'Life Events & Guidance',
-    Volunteering: 'Volunteering',
-    GeneralInquiry: 'General Inquiry',
-  },
-};
+export type RequestCategory = (typeof CATEGORIES)[number]['key'];
 
 /**
- * Categorized public registration and contact form with guardian and KVKK notices.
+ * Categorized public registration and contact form with pill selector,
+ * guardian notice, and KVKK disclosure link.
  */
 export function RegistrationForm({
   locale,
@@ -51,6 +43,7 @@ export function RegistrationForm({
   locale: SupportedLocale;
   initialCategory?: RequestCategory;
 }) {
+  const t = useTranslations('contact.form');
   const [fullName, setFullName] = useState('');
   const [contactInfo, setContactInfo] = useState('');
   const [requestCategory, setRequestCategory] =
@@ -79,25 +72,13 @@ export function RegistrationForm({
       });
 
       if (!response.ok) {
-        setError(
-          locale === 'ar'
-            ? 'يرجى التحقق من البيانات المدخلة والمحاولة مرة أخرى.'
-            : locale === 'tr'
-              ? 'Lütfen bilgilerinizi kontrol edip tekrar deneyin.'
-              : 'Please check your input and try again.',
-        );
+        setError(t('errorInvalid'));
         return;
       }
 
       setSubmitted(true);
     } catch {
-      setError(
-        locale === 'ar'
-          ? 'تعذر إرسال الطلب حالياً.'
-          : locale === 'tr'
-            ? 'Talep şu anda gönderilemedi.'
-            : 'Unable to submit request right now.',
-      );
+      setError(t('errorNetwork'));
     } finally {
       setSubmitting(false);
     }
@@ -105,37 +86,40 @@ export function RegistrationForm({
 
   if (submitted) {
     return (
-      <div className="rounded-xl border border-green-200 bg-green-50 p-6 text-start">
-        <h3 className="text-lg font-semibold text-green-900">
-          {locale === 'ar'
-            ? 'تم استلام طلبك بنجاح'
-            : locale === 'tr'
-              ? 'Talebiniz Başarıyla Alındı'
-              : 'Request Received Successfully'}
-        </h3>
-        <p className="mt-1 text-sm text-green-800">
-          {locale === 'ar'
-            ? 'سيتواصل معك فريق المسجد قريباً بإذن الله.'
-            : locale === 'tr'
-              ? 'Cami ekibimiz en kısa sürede sizinle iletişime geçecektir.'
-              : 'Our team will reach out to you shortly.'}
-        </p>
-        <button
-          type="button"
-          onClick={() => {
-            setFullName('');
-            setContactInfo('');
-            setMessage('');
-            setSubmitted(false);
-          }}
-          className="mt-4 rounded-md bg-navy-900 px-4 py-2 text-sm font-semibold text-white"
-        >
-          {locale === 'ar'
-            ? 'إرسال طلب آخر'
-            : locale === 'tr'
-              ? 'Yeni Talep Gönder'
-              : 'Send Another Request'}
-        </button>
+      <div className="border-gold-500/45 bg-navy-950 relative overflow-hidden rounded-3xl border p-8 text-center text-white shadow-lg">
+        <GeometricPatternBg
+          pattern="octagram"
+          opacity={0.05}
+          fade="radial"
+          className="text-gold-400"
+        />
+        <div className="relative z-10 space-y-4">
+          <OrnamentHalo
+            size={82}
+            innerScale={0.82}
+            className="text-gold-400/65 mx-auto"
+          >
+            <div className="bg-gold-500 text-navy-950 flex h-12 w-12 items-center justify-center rounded-full shadow-lg">
+              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
+            </div>
+          </OrnamentHalo>
+          <h3 className="text-xl font-black text-white">{t('successTitle')}</h3>
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-white/80">
+            {t('successBody')}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setFullName('');
+              setContactInfo('');
+              setMessage('');
+              setSubmitted(false);
+            }}
+            className="bg-gold-500 text-navy-950 hover:bg-gold-400 mt-2 inline-flex min-h-11 items-center rounded-full px-6 text-sm font-bold transition"
+          >
+            {t('sendAnother')}
+          </button>
+        </div>
       </div>
     );
   }
@@ -143,109 +127,146 @@ export function RegistrationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-4 rounded-xl border border-border-subtle bg-white p-6 text-start shadow-xs"
+      className="border-border-subtle relative space-y-5 overflow-hidden rounded-3xl border bg-white p-6 text-start shadow-[0_14px_36px_-18px_rgba(10,22,40,0.12)] sm:p-8"
     >
-      <div>
-        <label className="block text-sm font-medium text-navy-900">
-          {locale === 'ar'
-            ? 'الاسم الكامل'
-            : locale === 'tr'
-              ? 'Ad Soyad'
-              : 'Full Name'}
-        </label>
-        <input
-          type="text"
-          required
-          minLength={2}
-          maxLength={120}
-          value={fullName}
-          onChange={(e) => setFullName(e.target.value)}
-          className="mt-1 w-full rounded-md border border-border-subtle px-3 py-2 text-sm"
-        />
-      </div>
+      <CornerFiligree
+        corners="diagonal"
+        variant="geometric"
+        size={20}
+        className="text-gold-500/25"
+      />
 
-      <div>
-        <label className="block text-sm font-medium text-navy-900">
-          {locale === 'ar'
-            ? 'الهاتف أو البريد الإلكتروني'
-            : locale === 'tr'
-              ? 'Telefon veya E-posta'
-              : 'Phone or Email'}
-        </label>
-        <input
-          type="text"
-          dir="ltr"
-          required
-          minLength={5}
-          maxLength={160}
-          value={contactInfo}
-          onChange={(e) => setContactInfo(e.target.value)}
-          className="mt-1 w-full rounded-md border border-border-subtle px-3 py-2 text-start text-sm"
-        />
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-navy-900">
-          {locale === 'ar'
-            ? 'فئة الطلب'
-            : locale === 'tr'
-              ? 'Talep Kategorisi'
-              : 'Request Category'}
-        </label>
-        <select
-          value={requestCategory}
-          onChange={(e) =>
-            setRequestCategory(e.target.value as RequestCategory)
-          }
-          className="mt-1 w-full rounded-md border border-border-subtle bg-white px-3 py-2 text-sm"
+      {/* Form Header */}
+      <div className="relative z-10 flex items-start gap-3.5">
+        <StarBadge
+          size={42}
+          variant="double-ring"
+          className="text-gold-500 mt-0.5"
+          contentClassName="text-navy-950"
         >
-          {CATEGORIES.map((category) => (
-            <option key={category} value={category}>
-              {CATEGORY_LABELS[locale][category]}
-            </option>
-          ))}
-        </select>
+          <Send className="h-4 w-4" aria-hidden="true" />
+        </StarBadge>
+        <div>
+          <h2 className="text-navy-950 text-xl font-black sm:text-2xl">
+            {t('title')}
+          </h2>
+          <p className="text-navy-950/70 mt-1 text-sm">{t('subtitle')}</p>
+        </div>
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-navy-900">
-          {locale === 'ar'
-            ? 'الرسالة'
-            : locale === 'tr'
-              ? 'Mesajınız'
-              : 'Message'}
+      {/* Categorized Pill Selector */}
+      <fieldset className="relative z-10 space-y-2.5">
+        <legend className="text-navy-950 text-sm font-bold">
+          {t('categoryLabel')}
+        </legend>
+        <div className="flex flex-wrap gap-2">
+          {CATEGORIES.map(({ key, icon: Icon }) => {
+            const isSelected = requestCategory === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setRequestCategory(key)}
+                className={cn(
+                  'inline-flex min-h-11 items-center gap-2 rounded-2xl px-3.5 py-2 text-xs font-bold transition',
+                  isSelected
+                    ? 'bg-navy-950 text-white shadow-xs'
+                    : 'border-border-subtle bg-surface text-navy-950 hover:border-gold-500/50 hover:bg-gold-100/50 border',
+                )}
+              >
+                <Icon
+                  className={cn(
+                    'h-4 w-4 shrink-0',
+                    isSelected ? 'text-gold-400' : 'text-gold-600',
+                  )}
+                  aria-hidden="true"
+                />
+                <span>{t(`categories.${key}`)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <div className="relative z-10 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="contact-full-name"
+            className="text-navy-950 block text-sm font-bold"
+          >
+            {t('fullNameLabel')}
+          </label>
+          <input
+            id="contact-full-name"
+            type="text"
+            required
+            minLength={2}
+            maxLength={120}
+            value={fullName}
+            placeholder={t('fullNamePlaceholder')}
+            onChange={(e) => setFullName(e.target.value)}
+            className="border-border-subtle bg-surface/60 text-navy-950 placeholder:text-navy-950/40 focus:border-gold-500 mt-1.5 min-h-11 w-full rounded-2xl border px-4 py-2.5 text-sm transition focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="contact-info"
+            className="text-navy-950 block text-sm font-bold"
+          >
+            {t('contactInfoLabel')}
+          </label>
+          <input
+            id="contact-info"
+            type="text"
+            dir="ltr"
+            required
+            minLength={5}
+            maxLength={160}
+            value={contactInfo}
+            placeholder={t('contactInfoPlaceholder')}
+            onChange={(e) => setContactInfo(e.target.value)}
+            className="border-border-subtle bg-surface/60 text-navy-950 placeholder:text-navy-950/40 focus:border-gold-500 mt-1.5 min-h-11 w-full rounded-2xl border px-4 py-2.5 text-start text-sm transition focus:bg-white focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div className="relative z-10">
+        <label
+          htmlFor="contact-message"
+          className="text-navy-950 block text-sm font-bold"
+        >
+          {t('messageLabel')}
         </label>
         <textarea
+          id="contact-message"
           rows={4}
           required
           minLength={5}
           maxLength={2000}
           value={message}
+          placeholder={t('messagePlaceholder')}
           onChange={(e) => setMessage(e.target.value)}
-          className="mt-1 w-full rounded-md border border-border-subtle px-3 py-2 text-sm"
+          className="border-border-subtle bg-surface/60 text-navy-950 placeholder:text-navy-950/40 focus:border-gold-500 mt-1.5 w-full rounded-2xl border px-4 py-3 text-sm transition focus:bg-white focus:outline-none"
         />
       </div>
 
-      <p className="rounded-md bg-gold-100/60 px-3 py-2 text-xs text-navy-900">
-        {locale === 'ar'
-          ? 'ملاحظة: تسجيل الأطفال واليافعين يتم بموافقة ولي الأمر وإشرافه.'
-          : locale === 'tr'
-            ? 'Not: Çocuk ve gençlerin kayıtları veli izni ve gözetimi ile yapılmalıdır.'
-            : 'Note: Registrations for minors must be submitted by a parent or guardian.'}
+      <p className="border-gold-500/35 bg-gold-100/65 text-navy-950 relative z-10 flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-xs leading-relaxed">
+        <ShieldCheck
+          className="text-gold-600 mt-0.5 h-4 w-4 shrink-0"
+          aria-hidden="true"
+        />
+        <span>{t('minorsNotice')}</span>
       </p>
 
-      <p className="text-xs text-navy-800/75">
-        {locale === 'ar'
-          ? 'بإرسالك هذا النموذج فإنك تقر بالاطلاع على '
-          : locale === 'tr'
-            ? 'Bu formu göndererek '
-            : 'By submitting this form, you acknowledge our '}
-        <Link href="/privacy" className="font-semibold text-gold-600 underline">
-          {locale === 'ar'
-            ? 'سياسة الخصوصية / KVKK'
-            : locale === 'tr'
-              ? 'KVKK Aydınlatma Metni'
-              : 'Privacy Policy / KVKK Disclosure'}
+      <p className="text-navy-950/75 relative z-10 text-xs leading-relaxed">
+        {t('kvkkPrefix')}
+        <Link
+          href="/privacy"
+          className="text-navy-950 decoration-gold-600 hover:text-navy-700 font-bold underline underline-offset-4 transition"
+        >
+          {t('kvkkLink')}
         </Link>
         .
       </p>
@@ -253,7 +274,7 @@ export function RegistrationForm({
       {error && (
         <p
           role="alert"
-          className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-700"
+          className="relative z-10 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800"
         >
           {error}
         </p>
@@ -262,19 +283,10 @@ export function RegistrationForm({
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-md bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800 disabled:opacity-50"
+        className="bg-navy-950 hover:bg-navy-800 relative z-10 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-bold text-white shadow-sm transition disabled:opacity-50"
       >
-        {submitting
-          ? locale === 'ar'
-            ? 'جاري الإرسال...'
-            : locale === 'tr'
-              ? 'Gönderiliyor...'
-              : 'Sending...'
-          : locale === 'ar'
-            ? 'إرسال الطلب'
-            : locale === 'tr'
-              ? 'Talebi Gönder'
-              : 'Submit Request'}
+        <Send className="text-gold-400 h-4 w-4" aria-hidden="true" />
+        <span>{submitting ? t('submitting') : t('submit')}</span>
       </button>
     </form>
   );

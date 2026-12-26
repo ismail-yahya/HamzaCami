@@ -99,6 +99,14 @@ export function PrayerTimesCard({
       label: labels[item.key],
       epochMs: istanbulTimeToEpoch(gregorianDate, item.adhanTime),
     }));
+  const fajrTarget = targets.find((target) => target.key === 'fajr');
+  if (fajrTarget) {
+    targets.push({
+      key: 'fajr-next',
+      label: labels.fajr,
+      epochMs: fajrTarget.epochMs + 86_400_000,
+    });
+  }
 
   const title =
     locale === 'ar'

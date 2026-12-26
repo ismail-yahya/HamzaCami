@@ -39,21 +39,9 @@
     "metaDescription": "Başakşehir'de bir cami ve toplum merkezi; beş vakit namaz kılar, ücretsiz Kur'an ve tecvid öğretir, haftalık derslerimizi nerede olursanız olun ulaşmanız için anlık çeviriyle canlı yayınlarız.",
     "heroBadge": "Başakşehir, İstanbul",
     "heroTitle": "Hamza Camii ve Vakfı",
-    "heroTitleLine1": "Hamza Camii",
-    "heroTitleLine2": "ve Vakfı",
     "heroSubtitle": "Başakşehir'de bir cami ve toplum merkezi; beş vakit namaz kılar, ücretsiz Kur'an ve tecvid öğretir, haftalık derslerimizi nerede olursanız olun ulaşmanız için anlık çeviriyle canlı yayınlarız.",
     "heroPrimaryCta": "Ders Programı",
     "heroSecondaryCta": "Camiye Ulaşım",
-    "heroPillLive": "Anlık Çeviri · Baian.ai",
-    "heroPillFree": "%100 Ücretsiz Eğitim",
-    "heroProof": {
-      "followersValue": "+243 B",
-      "followersLabel": "platform takipçisi",
-      "studentsValue": "+340",
-      "studentsLabel": "Kur'an öğrencisi",
-      "fridayValue": "~1.000",
-      "fridayLabel": "Cuma cemaati"
-    },
     "legalStrip": "T.C. İçişleri Bakanlığı'na HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ adıyla resmi kayıtlı kâr amacı gütmeyen dernek — Kütük No: 34-206-146",
     "legalStripCta": "Kurumumuzu ve hikâyemizi tanıyın ←",
     "snapshotTitle": "Bir Camiden Fazlası.. Canlı Bir Toplum Hayatı",
@@ -81,20 +69,76 @@
       "youtubeLabel": "YouTube görüntülenmesi (71,1 B abone)",
       "facebookValue": "27 B",
       "facebookLabel": "Facebook takipçisi + TikTok (@hamza.cami)"
+    },
+    "lectures": {
+      "heading": "Alimlerin ve İlim Talebelerinin Buluştuğu Kürsü",
+      "subtitle": "Hamza Camii’nde kaydedilen en güncel ders ve sohbetler, dilediğiniz zaman izlemeniz için yayında.",
+      "archiveCta": "Arşivi ve yaklaşan konukları incele",
+      "featuredBadge": "Öne Çıkan Sohbet",
+      "featuredViews": "YouTube’da 160 B+ izlenme",
+      "featuredTitle": "«Sekerât-ı Mevt» Sohbeti",
+      "featuredSpeaker": "Dr. Ahmed Şakir",
+      "featuredCta": "YouTube’da İzle",
+      "latestLabel": "YouTube’daki Son Sohbetler",
+      "channelCta": "YouTube Kanalımız",
+      "youtubeTag": "YouTube",
+      "watchOnYoutube": "YouTube’da İzle",
+      "scholarsHeading": "Hamza Camii’nin ağırladığı seçkin alim ve davetçiler:"
     }
   },
   "programs": {
     "metaTitle": "Dersler ve İlmi Sohbetler | Hamza Camii",
     "metaDescription": "Tezkiye, tefsir, hadis, kadın ve gençlik konularında beş sürekli ilmi seri ve seçkin alimlerle özel buluşmalar.",
+    "badge": "İlim Platformu — Başakşehir ve Canlı Yayın",
     "title": "Dersler ve İlmi Sohbetler",
     "subtitle": "Tezkiye, tefsir, hadis, kadın ve gençlik konularında beş sürekli ilmi seri ile dönem dönem ağırlanan seçkin alimlerin sohbetleri; Başakşehir Hamza Camii'nde yüz yüze gerçekleştirilir ve YouTube'da çok dilli anlık çeviriyle canlı yayınlanır.",
-    "upcomingTitle": "Yaklaşan Özel Misafirlik ve Etkinlikler"
+    "navSchedule": "Haftalık Program",
+    "navTranslation": "Anlık Çeviri",
+    "navSeries": "İlmi Seriler",
+    "navUpcoming": "Yaklaşan Konuklar",
+    "navArchive": "Alimler Arşivi",
+    "seriesTitle": "Sürekli İlmi Seriler",
+    "seriesSubtitle": "Tezkiye, tefsir, hadis, kadın ve gençlik alanlarında düzenli dersler; camide yüz yüze yapılır ve YouTube’da arşivlenir.",
+    "upcomingTitle": "Yaklaşan Özel Misafirlik ve Etkinlikler",
+    "upcomingSubtitle": "Seçkin alim ve davetçilerle açık buluşmalar; tüm erkek ve kadın misafirlerimize açıktır.",
+    "upcomingEmptyTitle": "Şu anda duyurulmuş özel bir konukluk yok",
+    "upcomingEmptyBody": "Alim ziyaretleri ve özel sohbet tarihleri kesinleştiğinde resmi WhatsApp kanalımızdan anında duyurulur.",
+    "upcomingEmptyCta": "Duyurular için WhatsApp kanalına katıl",
+    "translation": {
+      "badge": "Baian.ai ile Anlık Çeviri",
+      "title": "Dersi ve Hutbeyi Kendi Dilinizde Anlık Dinleyin",
+      "intro": "Hiç kimse anlamadığı bir hutbede veya derste oturmamalı. Baian.ai hizmeti ile cuma hutbesini ve tüm dersleri cami içinde veya evinizden Arapça, İngilizce ve diğer dillere anlık çeviriyle takip edebilirsiniz:",
+      "stepLabel": "Adım",
+      "step1": "Telefonunuzda canlı çeviri bağlantısını açın (veya cami içindeki QR kodu tarayın).",
+      "step2": "Tercih ettiğiniz dili seçin (Arapça, İngilizce vb.).",
+      "step3": "Konuşmacıyla eş zamanlı olarak anlık çeviriyi dinleyin veya yazılı okuyun.",
+      "cta": "Baian.ai Canlı Çeviri Hizmetini Aç"
+    },
+    "seriesCard": {
+      "paused": "Ara verildi",
+      "showDetails": "Ders Hakkında",
+      "hideDetails": "Gizle",
+      "watchPlaylist": "YouTube",
+      "afterMaghrib": "Akşam sonrası",
+      "afterIsha": "Yatsı sonrası"
+    },
+    "archive": {
+      "title": "Misafir Alimler ve Geçmiş Etkinlikler Arşivi",
+      "subtitle": "Hamza Camii’nin ağırladığı, yeniden izlenmek üzere kayda alınmış açık ilmi buluşmalar.",
+      "watchRecording": "Kaydı İzle"
+    }
   },
   "services": {
     "metaTitle": "Cami ve Toplum Hizmetleri | Hamza Camii",
     "metaDescription": "Namaz, eğitim ve mahalle sakinlerinin sevinçli ve hüzünlü günlerinde yanlarında olma. Cami imamı Şeyh Ali Sağ rehberliğinde Hamza Camii'nin tüm hizmetleri.",
+    "badge": "Mahalle ve Ziyaretçi Rehberi — İmam Şeyh Ali Sağ",
     "title": "Cami ve Toplum Hizmetleri",
     "intro": "Namaz, eğitim ve mahalle sakinlerinin sevinçli ve hüzünlü günlerinde yanlarında olma. Cami imamı Şeyh Ali Sağ rehberliğinde Hamza Camii'nin tüm hizmetleri.",
+    "trustImam": "İmam Şeyh Ali Sağ rehberliğinde",
+    "trustFree": "%100 Tamamen Ücretsiz",
+    "trustHours": "Her gün sabahtan yatsıya açık",
+    "weeklySeriesLink": "Ders programını incele",
+    "lifeEventsNote": "Zor ve sevinçli günlerinizde merhamet ve tam gizlilikle yanınızdayız; hizmet planlaması için cami yönetimiyle iletişime geçin.",
     "tabsLabel": "Hizmet kategorileri",
     "tabs": {
       "daily": {
@@ -118,15 +162,98 @@
         "body": "Yılda 2000'i aşkın ücretsiz Ramazan iftar yemeği, teravih, teheccüd, itikâf ve sahur, Zilhicce'nin ilk on günü, Ramazan ve Kurban Bayramları, Hicri Yılbaşı ve Aşure."
       }
     },
+    "items": {
+      "daily": {
+        "prayers": {
+          "tag": "Günlük ~150 cemaat",
+          "title": "Beş Vakit Cemaatle Namaz",
+          "body": "İmam Ali Sağ günlük beş vakit namazı kıldırır. Ana salon, kadınlar bölümü ve abdesthane ücretsiz ve üyeliksiz olarak gün boyu açıktır."
+        },
+        "library": {
+          "tag": "Herkese açık",
+          "title": "Açık Kütüphane",
+          "body": "Tefsir, hadis ve fıkıh alanında binlerce eserle dolu beş raf; halka öğrencileri ve sakin çalışma ortamı arayan herkes için açıktır."
+        },
+        "imam": {
+          "tag": "Randevusuz",
+          "title": "İmamla Görüşme ve Danışmanlık",
+          "body": "Şeyh Ali Sağ dini, ailevi ve kişisel konularda rehberlik için her gün camide hazırdır; imama anlatılanlar emanettir."
+        }
+      },
+      "weekly": {
+        "friday": {
+          "tag": "~1000 cemaat",
+          "title": "Çevirili Cuma Namazı ve Hutbesi",
+          "body": "Üç katta ve avluda yaklaşık 1000 kişi buluşur. Türkçe hutbe Baian.ai üzerinden Arapça, İngilizce ve diğer dillere anlık çevrilir."
+        },
+        "youthQuran": {
+          "tag": "Küçük halkalar",
+          "title": "Çocuk ve Gençlik Kur'an Halkaları",
+          "body": "Okul saatlerine uygun, sınırlı kontenjanlı küçük gruplarda her öğrencinin hocasına birebir okuduğu kıraat, tecvid ve hafızlık eğitimi."
+        },
+        "adultQuran": {
+          "tag": "Tüm seviyeler",
+          "title": "Yetişkinler İçin Kur'an ve Tecvid",
+          "body": "Başlangıç seviyesi dâhil tüm yetişkinler için ücretsiz kıraat, tecvid ve hafızlık halkaları."
+        },
+        "series": {
+          "tag": "5 haftalık seri",
+          "title": "Haftalık İlmi Seriler",
+          "body": "Arapça ve Türkçe olarak yüz yüze gerçekleştirilen ve anlık çeviriyle canlı yayınlanan beş düzenli ilmi seri."
+        }
+      },
+      "lifeEvents": {
+        "nikah": {
+          "tag": "Aile bereketi",
+          "title": "Dini Nikah Merasimleri",
+          "body": "Aile ve yakınların katılımıyla camimizin huzurlu atmosferinde dini nikah akdi ve dua."
+        },
+        "funeral": {
+          "tag": "Ailelere destek",
+          "title": "Cenaze Namazı ve Defin İşlemleri",
+          "body": "Kayıp zamanlarında cenaze namazının kılınması, ailelerin yanında olunması ve defin işlemlerinde rehberlik."
+        },
+        "shahadah": {
+          "tag": "Eğitim ve kardeşlik",
+          "title": "İhtida ve Yeni Müslümanlara Eşlik",
+          "body": "Şehadet merasiminin ardından yeni Müslümanlara sade dini eğitim ve sıcak bir cemaat desteği sunuyoruz."
+        }
+      },
+      "yearly": {
+        "ramadan": {
+          "tag": "2000+ iftar yemeği",
+          "title": "Ramazan İftar Sofraları",
+          "body": "Her akşam 15’ten fazla gönüllünün hazırladığı, mahalle sakinlerine, öğrencilere ve misafirlere kayıt ve ücret olmadan açık günlük iftar sofraları."
+        },
+        "taraweeh": {
+          "tag": "2 cemaat ve 2 hatim",
+          "title": "Teravih, Teheccüd, İtikâf ve Sahur",
+          "body": "Her gece iki ayrı teravih cemaati ve ay boyunca iki hatim; ayrıca cemaatle teheccüd, son on gün itikâfı ve günlük sahur sofrası."
+        },
+        "dhulHijjah": {
+          "tag": "Zilhicce programı",
+          "title": "Zilhicce’nin İlk On Günü",
+          "body": "İbadet, tekbir ve terbiye sohbetlerini bir araya getiren özel manevi program."
+        },
+        "eids": {
+          "tag": "Mahalle buluşması",
+          "title": "Bayramlar, Hicri Yılbaşı ve Aşure",
+          "body": "Ramazan ve Kurban Bayramı namazları sonrası sıcak bayramlaşma, Hicri yılbaşı ve Aşure gününün birlikte ihyası."
+        }
+      }
+    },
     "ijazah": {
+      "badge": "Peygamber Efendimiz’e (s.a.v.) Muttasıl Sened",
       "title": "Muttasıl Sened ile İcazet Programı",
       "description": "Tilavetini mükemmelleştirip Peygamber Efendimiz'e (s.a.v.) ulaşan muttasıl sened ile icazet almak isteyenler için, hatim ve icazete kadar kendilerine eşlik edecek icazetli bir hoca ile koordinasyon sağlıyoruz.",
       "cta": "İcazetli Hoca ile Koordinasyon Talep Et"
     },
     "lifeEventsCta": "Hizmet Planlamak İçin İletişime Geçin",
     "freeBanner": {
+      "badge": "%100 Ücretsiz • Mahalle Gönüllüleriyle",
       "title": "Caminin Tüm Hizmetleri Tamamen Ücretsizdir",
       "description": "Hiçbir hizmet için ücret, abonelik veya üyelik yoktur; yalnızca Kur'an halkaları ve özel dersler için kayıt gereklidir. Hamza Camii'ndeki hizmetlerin çoğu Ramazan'da yemek pişirmeden eğitime, çekimden organizasyona kadar mahalle gönüllülerinin omuzlarında yürür.",
+      "volunteerAreas": "Ramazan Mutfağı • Eğitim • Çekim • Organizasyon",
       "quranCta": "Kur'an Halkalarına Kayıt Ol",
       "volunteerCta": "Cami Gönüllülerine Katıl"
     }
@@ -134,7 +261,18 @@
   "about": {
     "metaTitle": "Hamza Camii ve Vakfı Hakkında | Hikâyemiz ve Misyonumuz",
     "metaDescription": "Mahalle halkının kendi elleriyle camilerini inşa etmek için kurduğu derneğimizin cemaati ve etkisi bugün bulunduğu sokağın çok ötesine ulaşıyor.",
+    "badge": "Hikâyemiz ve Misyonumuz — 2014’ten Beri Başakşehir’de",
     "title": "Hamza Camii ve Vakfı Hakkında",
+    "navStory": "Hikâyemiz ve Rakamlar",
+    "navTimeline": "Zaman Çizelgesi",
+    "navValues": "Vizyon ve Yedi Değer",
+    "navFacilities": "İmkanlar",
+    "navGallery": "Fotoğraf Galerisi",
+    "navLegal": "Yönetim ve Resmi Kayıt",
+    "statsTitle": "Rakamlarla Hamza Camii",
+    "valuesSubtitle": "Herkesin bizi bunlarla değerlendirebilmesi için açıkça yazılmıştır.",
+    "facilitiesSubtitle": "Cemaatimiz, aileler ve yaşlı misafirlerimiz için her gün açık ve erişilebilir alanlar.",
+    "legalClassification": "T.C. İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü’ne kayıtlı kâr amacı gütmeyen dini ve hayri dernek.",
     "story": "2014 yılında Başakşehir'in Ziya Gökalp mahallesinde namaz ve çocuklara Kur'an eğitimi için bir cami veya toplum merkezi yoktu. Kurucu İsmail Karavancı ve mahalle sakinleri tek bir amaçla HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ'ni kurdular: bu camiyi inşa etmek ve yaşatmak. Beş yılı aşkın bağış ve inşaat sürecinin (Emlak Konut iş birliğiyle) ardından Hamza Camii 2020 başında kapılarını resmen açarak bugün canlı bir cami, okul ve toplum merkezi haline geldi.",
     "vision": {
       "title": "Vizyonumuz",
@@ -150,13 +288,34 @@
     },
     "values": {
       "title": "Yedi Değerimiz",
-      "v1": { "title": "İhlas", "body": "Bunu Allah için yapıyoruz; burada hiçbir şey isim, ücret veya şöhret için yürütülmez." },
-      "v2": { "title": "Güvenilir İlim", "body": "Kaynaklarını belirten ehil hocalar tarafından öğretilen Kur'an ve sünnet; bilmediğimizde bunu söyler ve bilene yönlendiririz." },
-      "v3": { "title": "Kapsayıcılık", "body": "Kimseye nereden geldiği, ne bildiği veya ne ödeyebileceği sorulmaz; tek kapı vardır ve herkes için aynıdır." },
-      "v4": { "title": "Cemaat", "body": "İnsanlar birlikte namaz kılar ve kalırlar; akşam derslerinden sonraki çay programın bir parçasıdır." },
-      "v5": { "title": "Merhamet", "body": "İnsanlar zor zamanlarında gelir, merhametle karşılanır; imama söylenenler imamda kalır." },
-      "v6": { "title": "Hizmet", "body": "Buradaki neredeyse her şey mahalle gönüllülerinin omuzlarında yürür." },
-      "v7": { "title": "Emanet ve İtkan", "body": "Cami için toplanan camiye harcanır ve yayınladığımız her rakamın arkasında derneğimiz durur." }
+      "v1": {
+        "title": "İhlas",
+        "body": "Bunu Allah için yapıyoruz; burada hiçbir şey isim, ücret veya şöhret için yürütülmez."
+      },
+      "v2": {
+        "title": "Güvenilir İlim",
+        "body": "Kaynaklarını belirten ehil hocalar tarafından öğretilen Kur'an ve sünnet; bilmediğimizde bunu söyler ve bilene yönlendiririz."
+      },
+      "v3": {
+        "title": "Kapsayıcılık",
+        "body": "Kimseye nereden geldiği, ne bildiği veya ne ödeyebileceği sorulmaz; tek kapı vardır ve herkes için aynıdır."
+      },
+      "v4": {
+        "title": "Cemaat",
+        "body": "İnsanlar birlikte namaz kılar ve kalırlar; akşam derslerinden sonraki çay programın bir parçasıdır."
+      },
+      "v5": {
+        "title": "Merhamet",
+        "body": "İnsanlar zor zamanlarında gelir, merhametle karşılanır; imama söylenenler imamda kalır."
+      },
+      "v6": {
+        "title": "Hizmet",
+        "body": "Buradaki neredeyse her şey mahalle gönüllülerinin omuzlarında yürür."
+      },
+      "v7": {
+        "title": "Emanet ve İtkan",
+        "body": "Cami için toplanan camiye harcanır ve yayınladığımız her rakamın arkasında derneğimiz durur."
+      }
     },
     "facilities": {
       "title": "Mevcut İmkanlar",
@@ -169,18 +328,45 @@
     },
     "stats": {
       "capacity": { "value": "600", "label": "Ana namaz salonu kapasitesi" },
-      "area": { "value": "240 m²", "label": "Üç katlı iç alan (400 m² arsa üzerinde)" },
-      "students": { "value": "340+", "label": "Kur'an ve tecvid halkalarında kayıtlı öğrenci" },
-      "languages": { "value": "1000", "label": "Cuma günü üç kat ve avluda saf tutan cemaat" },
-      "years": { "value": "150", "label": "Olağan günlük vakit namazı cemaati" },
-      "programs": { "value": "2000+", "label": "Ramazan'da her yıl ikram edilen ücretsiz iftar" }
+      "area": {
+        "value": "240 m²",
+        "label": "Üç katlı iç alan (400 m² arsa üzerinde)"
+      },
+      "students": {
+        "value": "340+",
+        "label": "Kur'an ve tecvid halkalarında kayıtlı öğrenci"
+      },
+      "languages": {
+        "value": "1000",
+        "label": "Cuma günü üç kat ve avluda saf tutan cemaat"
+      },
+      "years": {
+        "value": "150",
+        "label": "Olağan günlük vakit namazı cemaati"
+      },
+      "programs": {
+        "value": "2000+",
+        "label": "Ramazan'da her yıl ikram edilen ücretsiz iftar"
+      }
     },
     "timeline": {
       "title": "Zaman Çizelgesi",
-      "y2014": { "year": "18 Ağustos 2014", "text": "Derneğin İsmail Karavancı öncülüğünde 34-206-146 kütük numarasıyla resmi kuruluşu." },
-      "y2017": { "year": "1 Ocak 2020", "text": "Başakşehir Ziya Gökalp mahallesinde Hamza Camii'nin resmi açılışı." },
-      "y2021": { "year": "2026", "text": "Artan cemaat ve öğrenci sayısını karşılamak için kütüphane genişletmesi ve yeni mescit alanı." },
-      "y2026": { "year": "Bugün", "text": "Hareketli bir cami, 340'tan fazla öğrencisi olan bir Kur'an okulu ve dünya çapında yüz binlerce kişinin takip ettiği çevirili ilim platformu." }
+      "y2014": {
+        "year": "18 Ağustos 2014",
+        "text": "Derneğin İsmail Karavancı öncülüğünde 34-206-146 kütük numarasıyla resmi kuruluşu."
+      },
+      "y2017": {
+        "year": "1 Ocak 2020",
+        "text": "Başakşehir Ziya Gökalp mahallesinde Hamza Camii'nin resmi açılışı."
+      },
+      "y2021": {
+        "year": "2026",
+        "text": "Artan cemaat ve öğrenci sayısını karşılamak için kütüphane genişletmesi ve yeni mescit alanı."
+      },
+      "y2026": {
+        "year": "Bugün",
+        "text": "Hareketli bir cami, 340'tan fazla öğrencisi olan bir Kur'an okulu ve dünya çapında yüz binlerce kişinin takip ettiği çevirili ilim platformu."
+      }
     },
     "leadership": {
       "title": "Yönetim ve Tüzel Kişilik",
@@ -197,31 +383,79 @@
   "contact": {
     "metaTitle": "Ziyaret ve İletişim | Hamza Camii",
     "metaDescription": "Bizi ziyaret edin.. Kapılarımız sabahtan yatsıya kadar Başakşehir, İstanbul'da açıktır.",
+    "badge": "Başakşehir, İstanbul — Kapılarımız Her Gün Açık",
     "title": "Bizi ziyaret edin.. Kapılarımız sabahtan yatsıya kadar açık",
+    "subtitle": "Namaz, eğitim veya danışmanlık için camimizi ziyaret edebilir ya da aşağıdaki kategorize form üzerinden talebinizi bize iletebilirsiniz.",
+    "navForm": "Kayıt ve İletişim Formu",
+    "navMap": "Konum ve Harita",
+    "navQuick": "Hızlı İletişim",
+    "phoneLabel": "Telefonla İletişim",
+    "whatsappLabel": "WhatsApp Kanalı",
+    "whatsappCta": "WhatsApp’ı Aç",
+    "emailLabel": "Resmi E-posta",
+    "mapTitle": "Haritada Hamza Camii",
+    "mapCta": "Google Haritalar’da Aç",
+    "mapIframeTitle": "Başakşehir, İstanbul Hamza Camii konum haritası",
     "address": "Ziya Gökalp, Karacaoğlan Sk No:12, 34100 Başakşehir/İstanbul",
     "directContactTitle": "Hızlı İletişim",
     "accessibilityTitle": "Ziyaretçi Bilgileri",
     "accessibilityParking": "Cemaat ve ziyaretçiler için otopark imkânı mevcuttur.",
     "accessibilityElevator": "Bina, üç katın tamamına ulaşan asansörle donatılmıştır (yaşlılar ve engelli misafirler için uygundur).",
-    "accessibilityWomenHall": "Tüm namaz ve derslerde açık, ayrı ve donanımlı kadınlar bölümü mevcuttur."
+    "accessibilityWomenHall": "Tüm namaz ve derslerde açık, ayrı ve donanımlı kadınlar bölümü mevcuttur.",
+    "form": {
+      "title": "Mesajınızı veya Kayıt Talebinizi Gönderin",
+      "subtitle": "Talebinizin ilgili birime doğrudan ulaşması için kategorinizi seçin.",
+      "categoryLabel": "Talep Kategorisi",
+      "fullNameLabel": "Ad Soyad",
+      "fullNamePlaceholder": "Örn: Ahmet Yılmaz",
+      "contactInfoLabel": "Telefon (WhatsApp) veya E-posta",
+      "contactInfoPlaceholder": "+90 5xx xxx xx xx veya ad@ornek.com",
+      "messageLabel": "Detaylar / Mesajınız",
+      "messagePlaceholder": "Talebinizin veya sorunuzun detaylarını buraya yazın...",
+      "minorsNotice": "Not: Çocuk ve gençlerin Kur'an halkalarına kaydı yalnızca veli izni ve velinin iletişim bilgileriyle yapılmalıdır.",
+      "kvkkPrefix": "Bu formu göndererek ",
+      "kvkkLink": "Gizlilik Politikası ve KVKK Aydınlatma Metni",
+      "submit": "Talebi Gönder",
+      "submitting": "Gönderiliyor...",
+      "errorInvalid": "Lütfen bilgilerinizi kontrol edip tekrar deneyin.",
+      "errorNetwork": "Talep şu anda gönderilemedi. Lütfen biraz sonra tekrar deneyin.",
+      "successTitle": "Talebiniz Başarıyla Alındı",
+      "successBody": "Hamza Camii ile iletişime geçtiğiniz için teşekkür ederiz; ekibimiz en kısa sürede size dönüş yapacaktır.",
+      "sendAnother": "Yeni Talep Gönder",
+      "categories": {
+        "QuranCircles": "Kur'an Halkaları",
+        "Ijazah": "İcazet Programı",
+        "LifeEvents": "Hayat Boyu Hizmetler",
+        "Volunteering": "Gönüllülük",
+        "GeneralInquiry": "Genel Soru"
+      }
+    }
   },
   "links": {
     "metaTitle": "Resmi Bağlantılar | Hamza Camii ve Vakfı",
     "metaDescription": "Başakşehir, İstanbul — Namaz, Kur'an ve çevirili dersler.",
     "brand": "Hamza Camii ve Vakfı",
     "tagline": "Başakşehir, İstanbul — Namaz, Kur'an ve çevirili dersler",
+    "upcomingBadge": "Yaklaşan Özel Konuk",
     "prayerTimes": "Haftalık Ders Programı ve Bugünün Vakitleri",
     "programs": "Haftalık Ders Programı",
+    "whatsapp": "WhatsApp Kanalı — Duyurular ve Ders Bildirimleri",
+    "maps": "Google Haritalar’da Cami Konumu",
+    "youtube": "YouTube’da Canlı Yayın ve Sohbet Arşivi",
+    "website": "Resmi Web Sitesini Ziyaret Et (hamzacami.com)",
     "services": "Cami ve Toplum Hizmetleri",
     "quranCircles": "Kur'an Halkalarına Kayıt",
     "about": "Hakkımızda",
+    "followUs": "Sosyal Medyada Takip Edin",
     "legalFooter": "HZ HAMZA CAMİİ DERNEĞİ • Kütük No: 34-206-146"
   },
   "privacy": {
     "metaTitle": "Gizlilik Politikası ve KVKK Aydınlatma Metni | Hamza Camii",
     "metaDescription": "6698 sayılı KVKK kapsamında kişisel verilerin korunması aydınlatma metni.",
+    "badge": "6698 Sayılı KVKK — Kişisel Verilerin Korunması",
     "title": "Gizlilik Politikası ve KVKK Aydınlatma Metni",
     "subtitle": "6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca resmi aydınlatma metni.",
+    "contactPageCta": "İletişim Sayfası",
     "sections": {
       "controller": {
         "title": "Veri Sorumlusu",

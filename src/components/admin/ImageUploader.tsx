@@ -54,13 +54,17 @@ export function ImageUploader({
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-navy-900">{label}</label>
+      <label className="text-navy-900 block text-sm font-medium">{label}</label>
       {value && (
         <div className="flex items-center gap-3">
           <img
-            src={`/api/uploads/${value}`}
+            src={
+              value.startsWith('/') || value.startsWith('http')
+                ? value
+                : `/api/uploads/${value}`
+            }
             alt={label}
-            className="h-16 w-16 rounded-lg object-cover ring-1 ring-border-subtle"
+            className="ring-border-subtle h-16 w-16 rounded-lg object-cover ring-1"
           />
           <button
             type="button"
@@ -76,9 +80,9 @@ export function ImageUploader({
         accept="image/*"
         disabled={uploading}
         onChange={handleFileChange}
-        className="block w-full text-xs text-navy-800 file:me-3 file:rounded file:border-0 file:bg-navy-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+        className="text-navy-800 file:bg-navy-900 block w-full text-xs file:me-3 file:rounded file:border-0 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
       />
-      {uploading && <p className="text-xs text-navy-800/70">Uploading...</p>}
+      {uploading && <p className="text-navy-800/70 text-xs">Uploading...</p>}
       {error && <p className="text-xs text-red-700">{error}</p>}
     </div>
   );

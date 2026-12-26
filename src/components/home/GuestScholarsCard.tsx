@@ -1,126 +1,140 @@
-import { OrnamentHalo } from '@/components/ui/OrnamentHalo';
-import type { SupportedLocale } from '@/services/domain/locale-fallback';
+import { GeometricPatternBg, OrnamentHalo } from '@/components/ui/ornaments';
+import type { GuestScholar } from '@/db/repositories/scholars-repo';
+import {
+  resolveLocaleText,
+  type SupportedLocale,
+} from '@/services/domain/locale-fallback';
 
-interface GuestScholar {
-  id: string;
-  name: Record<SupportedLocale, string>;
-  initials: Record<SupportedLocale, string>;
+function resolveImageSrc(image: string): string {
+  return image.startsWith('/') || image.startsWith('http')
+    ? image
+    : `/api/uploads/${image}`;
 }
 
-const GUEST_SCHOLARS: GuestScholar[] = [
-  {
-    id: 'issam-al-bashir',
-    name: {
-      ar: 'د. عصام البشير',
-      tr: 'Dr. İsam el-Beşir',
-      en: 'Dr. Issam al-Bashir',
-    },
-    initials: { ar: 'ع ب', tr: 'İB', en: 'IB' },
-  },
-  {
-    id: 'nabil-al-awadi',
-    name: {
-      ar: 'الشيخ نبيل العوضي',
-      tr: 'Şeyh Nebil el-Avadi',
-      en: 'Sheikh Nabil al-Awadi',
-    },
-    initials: { ar: 'ن ع', tr: 'NA', en: 'NA' },
-  },
-  {
-    id: 'muhammad-al-awadi',
-    name: {
-      ar: 'د. محمد العوضي',
-      tr: 'Dr. Muhammed el-Avadi',
-      en: 'Dr. Muhammad al-Awadi',
-    },
-    initials: { ar: 'م ع', tr: 'MA', en: 'MA' },
-  },
-  {
-    id: 'abdulwahhab-al-turayri',
-    name: {
-      ar: 'د. عبد الوهاب الطريري',
-      tr: 'Dr. Abdulvehhab et-Turayri',
-      en: 'Dr. Abdulwahhab al-Turayri',
-    },
-    initials: { ar: 'ع ط', tr: 'AT', en: 'AT' },
-  },
-  {
-    id: 'yusuf-estes',
-    name: {
-      ar: 'يوسف إستس',
-      tr: 'Yusuf Estes',
-      en: 'Yusuf Estes',
-    },
-    initials: { ar: 'ي إ', tr: 'YE', en: 'YE' },
-  },
-];
+function getInitials(name: string): string {
+  const cleaned = name
+    .replace(
+      /^(أ\.?\s*د\.?|د\.?|الشيخ|الداعية|Prof\.?|Dr\.?|Sheikh|Şeyh)\s+/gi,
+      '',
+    )
+    .trim();
+  const words = cleaned.split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    return `${words[0]?.[0] ?? ''} ${words[1]?.[0] ?? ''}`.trim();
+  }
+  return cleaned.slice(0, 2);
+}
 
 /**
- * Compact guest scholars strip cloned from khottwa's TeacherTestimonials design.
- * Scrolls horizontally when there are many scholars.
+ * Harmonized guest scholars strip powered by the `guest_scholars` database table.
+ * Renders a looping marquee when there are 4+ scholars, or a centered static row otherwise.
  */
-export function GuestScholarsCard({ locale }: { locale: SupportedLocale }) {
-  const heading =
-    locale === 'ar'
+export function GuestScholarsCard({
+  locale,
+  scholars,
+  heading,
+}: {
+  locale: SupportedLocale;
+  scholars: GuestScholar[];
+  heading?: string;
+}) {
+  if (scholars.length === 0) {
+    return null;
+  }
+
+  const displayHeading =
+    heading ??
+    (locale === 'ar'
       ? 'شرُف جامع حمزة باستضافة نخبة من العلماء والدعاة:'
       : locale === 'tr'
         ? 'Hamza Camii’nin ağırladığı seçkin alim ve davetçiler:'
-        : 'Hamza Mosque has been honored to host distinguished scholars:';
+        : 'Hamza Mosque has been honored to host distinguished scholars:');
 
-  const loopScholars = [...GUEST_SCHOLARS, ...GUEST_SCHOLARS];
+  const useMarquee = scholars.length >= 4;
+  const renderedScholars = useMarquee ? [...scholars, ...scholars] : scholars;
+
+  const cardGrid = renderedScholars.map((scholar, index) => {
+    const displayName = resolveLocaleText(scholar.name, locale);
+    return (
+      <div
+        key={`${scholar.id}-${index}`}
+        dir={locale === 'ar' ? 'rtl' : 'ltr'}
+        className="border-border-subtle hover:border-gold-500/60 relative w-48 shrink-0 overflow-visible rounded-3xl border bg-white px-4 pt-10 pb-4 shadow-[0_10px_28px_-16px_rgba(10,22,40,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_16px_36px_-14px_rgba(197,160,89,0.28)]"
+      >
+        {/* Clipped ornamental background layer */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+        >
+          <GeometricPatternBg
+            pattern="octagram"
+            opacity={0.03}
+            fade="radial"
+            className="text-gold-600"
+          />
+          <div className="bg-gold-500/10 absolute start-2 top-2 h-8 w-8 rounded-full" />
+          <div className="bg-gold-500/10 absolute end-2 bottom-2 h-8 w-8 rounded-full" />
+        </div>
+
+        {/* Overlapping Circular Avatar */}
+        <div className="pointer-events-none absolute inset-x-0 -top-10 z-10 flex justify-center">
+          <OrnamentHalo size={82} className="text-gold-500/70">
+            {scholar.image ? (
+              <img
+                src={resolveImageSrc(scholar.image)}
+                alt={displayName}
+                loading="lazy"
+                className="h-14 w-14 rounded-full border-2 border-white object-cover shadow-md"
+              />
+            ) : (
+              <div className="bg-navy-950 text-gold-400 flex h-14 w-14 items-center justify-center rounded-full border-2 border-white text-base font-bold shadow-md">
+                {getInitials(displayName)}
+              </div>
+            )}
+          </OrnamentHalo>
+        </div>
+
+        {/* Inner Bordered Name Frame */}
+        <div className="border-gold-500/45 bg-surface/50 relative z-10 rounded-xl border px-2.5 py-2.5 text-center">
+          <div className="bg-gold-500 absolute -end-1 -top-1 h-2 w-2 rounded-full" />
+          <div className="bg-gold-500 absolute -start-1 -bottom-1 h-2 w-2 rounded-full" />
+
+          <div className="bg-gold-500/70 mx-auto mb-2.5 h-px w-10" />
+
+          <cite className="text-navy-950 block text-sm font-bold not-italic">
+            {displayName}
+          </cite>
+        </div>
+      </div>
+    );
+  });
 
   return (
     <div className="space-y-4 pt-2">
-      <p className="text-base font-semibold text-navy-950">{heading}</p>
-      <div className="relative overflow-hidden py-1" dir="ltr">
-        <div className="animate-scholars-marquee flex w-max gap-4 px-2 pt-12 pb-3">
-          {loopScholars.map((scholar, index) => (
-            <div
-              key={`${scholar.id}-${index}`}
-              dir={locale === 'ar' ? 'rtl' : 'ltr'}
-              className="relative w-44 shrink-0 overflow-visible rounded-2xl border border-border-subtle bg-white px-4 pt-9 pb-4 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_10px_25px_-10px_rgba(197,160,89,0.25)]"
-            >
-            {/* Islamic pattern background */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-2xl"
-              style={{
-                backgroundImage: "url('/islamic-icon.png')",
-                backgroundSize: '40px',
-                backgroundRepeat: 'repeat',
-                backgroundBlendMode: 'soft-light',
-                opacity: 0.02,
-              }}
-            />
+      <p className="text-navy-950 text-base font-bold">{displayHeading}</p>
 
-            {/* Soft decorative corner circles */}
-            <div className="pointer-events-none absolute top-2 left-2 h-8 w-8 rounded-full bg-gold-500/10" />
-            <div className="pointer-events-none absolute right-2 bottom-2 h-8 w-8 rounded-full bg-gold-500/10" />
-
-            {/* Overlapping Circular Avatar */}
-            <div className="absolute top-0 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
-              <OrnamentHalo size={84} className="text-gold-500/70">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-navy-950 text-base font-bold text-gold-500 shadow-md">
-                  {scholar.initials[locale]}
-                </div>
-              </OrnamentHalo>
-            </div>
-
-            {/* Inner Bordered Name Frame */}
-            <div className="relative rounded-lg border border-gold-500/50 px-2.5 py-2.5 text-center">
-              <div className="absolute -top-1 -right-1 h-2 w-2 rounded-full bg-gold-500" />
-              <div className="absolute -bottom-1 -left-1 h-2 w-2 rounded-full bg-gold-500" />
-
-              <div className="mx-auto mb-2.5 h-px w-10 bg-gold-500" />
-
-              <cite className="block text-sm font-semibold not-italic text-navy-950">
-                {scholar.name[locale]}
-              </cite>
-            </div>
+      {useMarquee ? (
+        <div
+          className="relative overflow-hidden py-1 motion-reduce:overflow-x-auto"
+          dir="ltr"
+        >
+          <div
+            aria-hidden="true"
+            className="from-surface pointer-events-none absolute inset-y-0 start-0 z-20 hidden w-12 bg-gradient-to-r to-transparent sm:block"
+          />
+          <div
+            aria-hidden="true"
+            className="from-surface pointer-events-none absolute inset-y-0 end-0 z-20 hidden w-12 bg-gradient-to-l to-transparent sm:block"
+          />
+          <div className="animate-scholars-marquee flex w-max gap-4 px-2 pt-12 pb-3">
+            {cardGrid}
           </div>
-          ))}
         </div>
-      </div>
+      ) : (
+        <div className="flex flex-wrap justify-center gap-4 pt-12 pb-3">
+          {cardGrid}
+        </div>
+      )}
     </div>
   );
 }

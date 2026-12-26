@@ -18,7 +18,7 @@ const UpdateSeriesSchema = z.object({
   description: LocalizedStringSchema.optional(),
   coverImage: z.string().trim().min(1).nullable().optional(),
   dayOfWeek: z.number().int().min(0).max(6).optional(),
-  timingMode: z.enum(['AfterMaghrib', 'FixedTime']).optional(),
+  timingMode: z.enum(['AfterMaghrib', 'AfterIsha', 'FixedTime']).optional(),
   fixedTime: z.string().regex(HHmmRegex).nullable().optional(),
   playlistUrl: SafeHttpUrlSchema.nullable().optional(),
   status: z.enum(['Active', 'Paused', 'Hidden']).optional(),

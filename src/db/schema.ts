@@ -130,7 +130,28 @@ export type RegistrationSubmissionRow =
 export type NewRegistrationSubmissionRow =
   typeof registrationSubmissions.$inferInsert;
 
+/**
+ * Visiting scholars showcase table (name and photo only).
+ */
+export const guestScholars = sqliteTable(
+  'guest_scholars',
+  {
+    id: text('id').primaryKey(),
+    nameJson: text('name_json').notNull(),
+    image: text('image'),
+    displayOrder: integer('display_order').notNull().default(0),
+    createdAt: integer('created_at').notNull(),
+    updatedAt: integer('updated_at').notNull(),
+  },
+  (table) => [index('idx_guest_scholars_order').on(table.displayOrder)],
+);
+
 /** Inferred select row type for `site_settings`. */
 export type SiteSettingsRow = typeof siteSettings.$inferSelect;
 /** Inferred insert row type for `site_settings`. */
 export type NewSiteSettingsRow = typeof siteSettings.$inferInsert;
+
+/** Inferred select row type for `guest_scholars`. */
+export type GuestScholarRow = typeof guestScholars.$inferSelect;
+/** Inferred insert row type for `guest_scholars`. */
+export type NewGuestScholarRow = typeof guestScholars.$inferInsert;

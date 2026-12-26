@@ -93,6 +93,19 @@ export function buildDailyPrayerSummary(
 }
 
 /**
+ * Computes the approximate After-Prayer lecture time:
+ * `prayerAdhan + prayerOffset + 10 min`, rounded to the nearest 5 minutes.
+ */
+export function computeAfterPrayerLectureTime(
+  prayerAdhanHHmm: string,
+  prayerOffsetMin: number,
+): string {
+  const rawMinutes = parseHHmm(prayerAdhanHHmm) + prayerOffsetMin + 10;
+  const rounded = Math.round(rawMinutes / 5) * 5;
+  return formatTotalMinutes(rounded);
+}
+
+/**
  * Computes the approximate After-Maghrib lecture time:
  * `maghribAdhan + maghribOffset + 10 min`, rounded to the nearest 5 minutes.
  */
@@ -100,7 +113,5 @@ export function computeAfterMaghribLectureTime(
   maghribAdhanHHmm: string,
   maghribOffsetMin: number,
 ): string {
-  const rawMinutes = parseHHmm(maghribAdhanHHmm) + maghribOffsetMin + 10;
-  const rounded = Math.round(rawMinutes / 5) * 5;
-  return formatTotalMinutes(rounded);
+  return computeAfterPrayerLectureTime(maghribAdhanHHmm, maghribOffsetMin);
 }
