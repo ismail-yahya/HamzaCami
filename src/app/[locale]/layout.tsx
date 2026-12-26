@@ -52,10 +52,14 @@ export async function generateMetadata({
     openGraph: {
       title: t('title'),
       description: t('description'),
+      url: `${siteUrl}/${locale}`,
       type: 'website',
       images: [
         {
-          url: '/images/hero-mosque.webp',
+          url: `${siteUrl}/images/og-mosque.jpg`,
+          width: 1200,
+          height: 630,
+          type: 'image/jpeg',
           alt: t('title'),
         },
       ],
@@ -64,7 +68,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: t('title'),
       description: t('description'),
-      images: ['/images/hero-mosque.webp'],
+      images: [`${siteUrl}/images/og-mosque.jpg`],
     },
   };
 }
@@ -96,7 +100,7 @@ export default async function LocaleLayout({
     alternateName: 'HZ HAMZA CAMİİ YAPTIRMA VE YAŞATMA DERNEĞİ',
     url: `${siteUrl}/${locale}`,
     logo: `${siteUrl}/images/logo.webp`,
-    image: `${siteUrl}/images/hero-mosque.webp`,
+    image: `${siteUrl}/images/og-mosque.jpg`,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Ziya Gökalp, Karacaoğlan Sk No:12',
